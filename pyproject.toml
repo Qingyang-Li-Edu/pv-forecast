@@ -6,6 +6,9 @@ build-backend = "setuptools.build_meta"
 name = "solar-power-forecast"
 version = "0.1.0"
 description = "Multi-scale solar power forecasting pipeline"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Qingyang Li"}]
 requires-python = ">=3.10"
 dependencies = [
     "lightgbm>=4.0",

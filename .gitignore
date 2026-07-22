@@ -8,12 +8,12 @@ build/
 *.pkl
 *.joblib
 
-data/*/raw/*
-data/*/processed/*
-data/*/features/*
-!data/*/raw/.gitkeep
-!data/*/processed/.gitkeep
-!data/*/features/.gitkeep
+data/*/raw/**
+data/*/processed/**
+data/*/features/**
+!data/**/raw/.gitkeep
+!data/**/processed/.gitkeep
+!data/**/features/.gitkeep
 
 outputs/
 artifacts/generated/
