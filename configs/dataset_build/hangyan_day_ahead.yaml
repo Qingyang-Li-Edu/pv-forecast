@@ -1,0 +1,60 @@
+# Builds the Feature CSV consumed by configs/hangyan_day_ahead.yaml
+# (and, with a different horizon_minutes list, hangyan_medium_term.yaml /
+# hangyan_short_term.yaml). Run with:
+#   solar-forecast fetch-weather configs/dataset_build/hangyan_day_ahead.yaml
+#   solar-forecast build-dataset configs/dataset_build/hangyan_day_ahead.yaml --scale day_ahead
+project:
+  name: hangyan_day_ahead
+  timezone: Asia/Shanghai
+  random_seed: 42
+
+paths:
+  # Raw PV log CSV: columns `timestamp,pv_power_kw`. Point this anywhere,
+  # including an external disk, e.g. /Volumes/ExtDrive/hangyan/pv_all.csv
+  pv_path: ${data_root}/hangyan/raw/pv_all.csv
+  weather_label_path: ${data_root}/hangyan/raw/weather_labels_auto.csv
+  weather_source_path: ${data_root}/hangyan/raw/weather_full.csv
+  weather_extended_path: ${data_root}/hangyan/raw/weather_full.csv
+  dataset_path: ${data_root}/hangyan/features/hangyan_day_ahead_24h_dataset.csv
+  feature_manifest_path: ${output_root}/dataset_build/hangyan/day_ahead/manifest.json
+
+site:
+  latitude: 30.16955831
+  longitude: 120.1851984
+  altitude_m: 70
+  capacity_kw: 110.0
+
+time:
+  start: '2026-02-20'
+  end: '2026-05-10'
+  pv_frequency: 1min
+  pv_timestamp_format: null
+  issue_hours_local: [8, 20]
+  horizon_minutes: [15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270,
+    285, 300, 315, 330, 345, 360, 375, 390, 405, 420, 435, 450, 465, 480, 495, 510, 525, 540, 555, 570,
+    585, 600, 615, 630, 645, 660, 675, 690, 705, 720, 735, 750, 765, 780, 795, 810, 825, 840, 855, 870,
+    885, 900, 915, 930, 945, 960, 975, 990, 1005, 1020, 1035, 1050, 1065, 1080, 1095, 1110, 1125, 1140,
+    1155, 1170, 1185, 1200, 1215, 1230, 1245, 1260, 1275, 1290, 1305, 1320, 1335, 1350, 1365, 1380, 1395,
+    1410, 1425, 1440]
+
+split:
+  test_dates:
+    contiguous: ['2026-04-20', '2026-04-21', '2026-04-22', '2026-04-23', '2026-04-24',
+                 '2026-04-25', '2026-04-26', '2026-04-27', '2026-04-28', '2026-04-29',
+                 '2026-04-30', '2026-05-01', '2026-05-02', '2026-05-03', '2026-05-04',
+                 '2026-05-05', '2026-05-06', '2026-05-07', '2026-05-08', '2026-05-09',
+                 '2026-05-10']
+
+clear_sky:
+  model: ineichen
+  gate_threshold_kw: 0.5
+  csi_clip_max: 1.5
+  pred_csi_clip_max: 1.25
+
+# Used only by `solar-forecast fetch-weather`.
+weather_fetch:
+  start_date: '2026-02-20'
+  end_date: '2026-05-10'
+  hourly_vars: [shortwave_radiation, direct_radiation, diffuse_radiation, direct_normal_irradiance,
+    temperature_2m, relative_humidity_2m, wind_speed_10m, wind_direction_10m, cloud_cover,
+    cloud_cover_low, cloud_cover_mid, cloud_cover_high, precipitation]

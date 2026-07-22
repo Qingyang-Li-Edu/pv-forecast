@@ -1,0 +1,16 @@
+{
+  "name": "hangyan_common_window",
+  "data_config": null,
+  "train_config": null,
+  "predict_config": null,
+  "source_configs_included": false,
+  "prediction_path": "artifacts/baseline/reports/hangyan/hangyan_common_window_feature_engineering_predictions.parquet",
+  "horizon_path": "artifacts/baseline/reports/hangyan/hangyan_common_window_feature_engineering_horizon.csv",
+  "importance_path": "artifacts/baseline/reports/hangyan/hangyan_common_window_feature_engineering_importance.csv",
+  "feature_count": 84,
+  "mean_ss_climper": 0.2550655921446402,
+  "mean_lambda_model": 88.64492680379696,
+  "mean_rmse_model": 12.49058051582334,
+  "mean_rmse_climper": 17.300007739324336,
+  "report_path": "artifacts/baseline/reports/hangyan/hangyan_ultra_short_feature_report.md"
+}

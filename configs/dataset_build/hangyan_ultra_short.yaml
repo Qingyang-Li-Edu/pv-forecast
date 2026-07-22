@@ -1,0 +1,83 @@
+# Builds the feature dataset consumed by configs/hangyan_ultra_short.yaml
+# (residual-CSI + sky-camera cloud image features). Run with:
+#   solar-forecast fetch-weather configs/dataset_build/hangyan_ultra_short.yaml
+#   solar-forecast build-dataset configs/dataset_build/hangyan_ultra_short.yaml --scale ultra_short
+#
+# Set image.enabled: false to skip sky-camera features entirely (e.g. no
+# camera installed yet, or building/testing without real image data).
+project:
+  name: hangyan_ultra_short
+  timezone: Asia/Shanghai
+  random_seed: 42
+
+paths:
+  pv_path: ${data_root}/hangyan/raw/pv_all.csv
+  weather_label_path: ${data_root}/hangyan/raw/weather_labels_auto.csv
+  weather_source_path: ${data_root}/hangyan/raw/weather_full.csv
+  image_feature_path: ${data_root}/hangyan/processed/image_features_physical_sun_flow.csv
+  raw_dir: ${data_root}/hangyan/raw
+  processed_dir: ${data_root}/hangyan/processed
+  feature_dir: ${data_root}/hangyan/features
+  dataset_path: ${data_root}/hangyan/features/hangyan_common_window_ultra_short_dataset.csv
+  split_path: ${output_root}/dataset_build/hangyan/ultra_short/split.json
+  feature_manifest_path: ${output_root}/dataset_build/hangyan/ultra_short/manifest.json
+
+site:
+  latitude: 30.16955831
+  longitude: 120.1851984
+  altitude_m: 70
+  capacity_kw: 110.0
+
+time:
+  start: '2026-02-20'
+  end: '2026-05-10'
+  pv_frequency: 1min
+  issue_frequency_minutes: 15
+  horizon_minutes: [15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240]
+
+split:
+  test_dates:
+    contiguous: ['2026-04-20', '2026-04-21', '2026-04-22', '2026-04-23', '2026-04-24',
+                 '2026-04-25', '2026-04-26', '2026-04-27', '2026-04-28', '2026-04-29',
+                 '2026-04-30', '2026-05-01', '2026-05-02', '2026-05-03', '2026-05-04',
+                 '2026-05-05', '2026-05-06', '2026-05-07', '2026-05-08', '2026-05-09',
+                 '2026-05-10']
+  validation_strategy:
+    weather_classes: [sunny, cloudy, overcast]
+    days_per_class: 3
+    sort_by: centroid_dist
+
+clear_sky:
+  model: ineichen
+  gate_threshold_kw: 0.5
+  csi_clip_max: 1.5
+  pred_csi_clip_max: 1.25
+
+image:
+  # Point source_dir anywhere, including an external disk, e.g.
+  # Point SOLAR_DATA_ROOT at the external data root when images are not local.
+  enabled: true
+  source_dir: ${data_root}/hangyan/image_data
+  merge_tolerance_minutes: 2
+  base_columns: [sun_region_cloud_ratio_physical, cloud_coverage_proxy, cloud_thickness_proxy]
+  dynamic:
+    diff_minutes: [5, 15]
+    slope_minutes: 15
+  fisheye:
+    radius_ratio: 0.47
+    output_width: 160
+    output_height: 80
+    marker_points: null
+  sun_roi_radius_px: 6
+  flow_width: 80
+  flow_height: 40
+  flow_max_gap_seconds: 900
+  workers: 4
+
+# Used only by `solar-forecast fetch-weather`.
+weather_fetch:
+  start_date: '2026-02-20'
+  end_date: '2026-05-10'
+  hourly_vars: [shortwave_radiation, direct_radiation, diffuse_radiation, direct_normal_irradiance,
+    temperature_2m, relative_humidity_2m, wind_speed_10m, wind_direction_10m, cloud_cover,
+    cloud_cover_low, cloud_cover_mid, cloud_cover_high, precipitation]

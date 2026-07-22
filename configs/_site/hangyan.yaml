@@ -1,0 +1,9 @@
+data:
+  site: hangyan
+  plant_id: hangyan
+  freq: 15min
+  timezone: Asia/Shanghai
+  capacity_kw: 110.0
+  csi_clip_max: 1.25
+  pred_csi_clip_max: 1.25
+  gate_threshold_kw: 0.5

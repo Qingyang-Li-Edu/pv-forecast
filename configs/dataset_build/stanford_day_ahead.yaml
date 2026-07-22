@@ -1,0 +1,58 @@
+# Builds the Feature CSV consumed by configs/stanford_day_ahead.yaml
+# (and stanford_medium_term.yaml / stanford_short_term.yaml). Run with:
+#   solar-forecast fetch-weather configs/dataset_build/stanford_day_ahead.yaml
+#   solar-forecast build-dataset configs/dataset_build/stanford_day_ahead.yaml --scale day_ahead
+project:
+  name: stanford_day_ahead
+  timezone: America/Los_Angeles
+  random_seed: 42
+
+paths:
+  pv_path: ${data_root}/stanford/raw/pv_all.csv
+  weather_label_path: ${data_root}/stanford/raw/weather_labels_auto.csv
+  weather_source_path: ${data_root}/stanford/raw/weather_full.csv
+  weather_extended_path: ${data_root}/stanford/raw/weather_full.csv
+  dataset_path: ${data_root}/stanford/features/stanford_day_ahead_24h_dataset.csv
+  feature_manifest_path: ${output_root}/dataset_build/stanford/day_ahead/manifest.json
+
+site:
+  latitude: 37.4275
+  longitude: -122.1697
+  altitude_m: 20
+  capacity_kw: 30.1
+
+time:
+  start: '2017-01-01'
+  end: '2019-12-31'
+  pv_frequency: 15min
+  pv_timestamp_format: null
+  issue_hours_local: [8, 20]
+  horizon_minutes: [15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270,
+    285, 300, 315, 330, 345, 360, 375, 390, 405, 420, 435, 450, 465, 480, 495, 510, 525, 540, 555, 570,
+    585, 600, 615, 630, 645, 660, 675, 690, 705, 720, 735, 750, 765, 780, 795, 810, 825, 840, 855, 870,
+    885, 900, 915, 930, 945, 960, 975, 990, 1005, 1020, 1035, 1050, 1065, 1080, 1095, 1110, 1125, 1140,
+    1155, 1170, 1185, 1200, 1215, 1230, 1245, 1260, 1275, 1290, 1305, 1320, 1335, 1350, 1365, 1380, 1395,
+    1410, 1425, 1440]
+
+split:
+  test_dates:
+    contiguous: ['2019-10-01', '2019-10-02', '2019-10-03', '2019-10-04', '2019-10-05',
+                 '2019-10-06', '2019-10-07', '2019-10-08', '2019-10-09', '2019-10-10',
+                 '2019-10-11', '2019-10-12', '2019-10-13', '2019-10-14', '2019-10-15',
+                 '2019-10-16', '2019-10-17', '2019-10-18', '2019-10-19', '2019-10-20',
+                 '2019-10-21', '2019-10-22', '2019-10-23', '2019-10-24', '2019-10-25',
+                 '2019-10-26', '2019-10-27', '2019-10-28', '2019-10-29', '2019-10-30',
+                 '2019-10-31']
+
+clear_sky:
+  model: ineichen
+  gate_threshold_kw: 0.1
+  csi_clip_max: 1.5
+  pred_csi_clip_max: 1.25
+
+weather_fetch:
+  start_date: '2017-01-01'
+  end_date: '2019-12-31'
+  hourly_vars: [shortwave_radiation, direct_radiation, diffuse_radiation, direct_normal_irradiance,
+    temperature_2m, relative_humidity_2m, wind_speed_10m, wind_direction_10m, cloud_cover,
+    cloud_cover_low, cloud_cover_mid, cloud_cover_high, precipitation]

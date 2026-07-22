@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-07-20T06:30:05.254975+00:00",
+  "tolerance": 0.001,
+  "results": [
+    {
+      "site": "hangyan",
+      "scale": "single_point",
+      "ok": true,
+      "reason": "ok",
+      "diffs": [],
+      "issue_time": "2026-04-20 05:28:00",
+      "elapsed_s": 3.8
+    },
+    {
+      "site": "hangyan",
+      "scale": "ultra_short",
+      "ok": true,
+      "reason": "ok",
+      "diffs": [],
+      "issue_time": "2026-04-20 01:45:00",
+      "elapsed_s": 2.4
+    },
+    {
+      "site": "hangyan",
+      "scale": "day_ahead",
+      "ok": true,
+      "reason": "ok",
+      "diffs": [],
+      "issue_time": "2026-04-20 08:00:00",
+      "elapsed_s": 1.2
+    },
+    {
+      "site": "hangyan",
+      "scale": "short_term",
+      "ok": true,
+      "reason": "ok",
+      "diffs": [],
+      "issue_time": "2026-04-20 08:00:00",
+      "elapsed_s": 2.2
+    },
+    {
+      "site": "hangyan",
+      "scale": "medium_term",
+      "ok": true,
+      "reason": "ok",
+      "diffs": [],
+      "issue_time": "2026-04-20 08:00:00",
+      "elapsed_s": 5.5
+    },
+    {
+      "site": "stanford",
+      "scale": "single_point",
+      "ok": true,
+      "reason": "ok",
+      "diffs": [],
+      "issue_time": "2019-10-05 07:06:00",
+      "elapsed_s": 36.2
+    },
+    {
+      "site": "stanford",
+      "scale": "ultra_short",
+      "ok": true,
+      "reason": "ok",
+      "diffs": [],
+      "issue_time": "2019-10-05 03:30:00",
+      "elapsed_s": 14.2
+    },
+    {
+      "site": "stanford",
+      "scale": "day_ahead",
+      "ok": true,
+      "reason": "ok",
+      "diffs": [],
+      "issue_time": "2019-10-05 08:00:00",
+      "elapsed_s": 12.8
+    },
+    {
+      "site": "stanford",
+      "scale": "short_term",
+      "ok": true,
+      "reason": "ok",
+      "diffs": [],
+      "issue_time": "2019-10-05 08:00:00",
+      "elapsed_s": 12.4
+    },
+    {
+      "site": "stanford",
+      "scale": "medium_term",
+      "ok": true,
+      "reason": "ok",
+      "diffs": [],
+      "issue_time": "2019-10-05 08:00:00",
+      "elapsed_s": 18.4
+    }
+  ]
+}
