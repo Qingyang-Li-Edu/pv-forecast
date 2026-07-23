@@ -1,0 +1,69 @@
+{
+  "code": 0,
+  "message": "success",
+  "request_id": "4ef60940-785a-5ef2-b573-8c6051f90aef",
+  "response_id": "4ef60940-785a-5ef2-b573-8c6051f90aef",
+  "task_status": "COMPLETED",
+  "plant_id": "stanford",
+  "model": {
+    "model_type": "lightgbm",
+    "model_name": "lightgbm",
+    "model_version": "1",
+    "scale_name": "single_point"
+  },
+  "task": {
+    "task_type": "pv_power_forecast",
+    "forecast_type": "point",
+    "forecast_scale": "single_point",
+    "prediction_length": 4,
+    "freq": "15min"
+  },
+  "summary": {
+    "response_time": "2026-07-22T14:02:56.666438+00:00",
+    "model_inference_time_ms": 77.36937503796071,
+    "n_results": 4
+  },
+  "results": [
+    {
+      "target_time": "2019-10-15T10:42:00",
+      "issue_time": "2019-10-15T10:41:00",
+      "horizon_min": 1,
+      "pred_power": 6.6849888963953275,
+      "pred_p10": 6.532429088069322,
+      "pred_p90": 6.837548704721333,
+      "model_group": "h1",
+      "single_point_route": "lightgbm"
+    },
+    {
+      "target_time": "2019-10-15T10:43:00",
+      "issue_time": "2019-10-15T10:41:00",
+      "horizon_min": 2,
+      "pred_power": 6.787196768094935,
+      "pred_p10": 6.541834940085016,
+      "pred_p90": 7.032558596104854,
+      "model_group": "h2",
+      "single_point_route": "lightgbm"
+    },
+    {
+      "target_time": "2019-10-15T10:46:00",
+      "issue_time": "2019-10-15T10:41:00",
+      "horizon_min": 5,
+      "pred_power": 7.191773556227701,
+      "pred_p10": 6.782116625457387,
+      "pred_p90": 7.601430486998015,
+      "model_group": "h5",
+      "single_point_route": "lightgbm"
+    },
+    {
+      "target_time": "2019-10-15T10:56:00",
+      "issue_time": "2019-10-15T10:41:00",
+      "horizon_min": 15,
+      "pred_power": 8.173682612524003,
+      "pred_p10": 7.516902283530797,
+      "pred_p90": 8.830462941517208,
+      "model_group": "h15",
+      "single_point_route": "lightgbm"
+    }
+  ],
+  "warnings": []
+}

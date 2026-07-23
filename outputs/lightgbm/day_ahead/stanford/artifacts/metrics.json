@@ -1,0 +1,20 @@
+{
+  "site": "stanford",
+  "scale": "day_ahead",
+  "architecture": "single_model",
+  "model": {
+    "n_rows": 907,
+    "mae": 1.43019636521117,
+    "rmse": 2.505828031880158,
+    "mape": 448668.03274260793,
+    "east_china_lambda": 91.67498992730845
+  },
+  "smart_persistence": {
+    "n_rows": 907,
+    "mae": 4.655811983830609,
+    "rmse": 5.891531828300251,
+    "mape": 424810.4474651034,
+    "east_china_lambda": 80.42680455714202
+  },
+  "n_rows": 2016
+}

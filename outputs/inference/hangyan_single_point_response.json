@@ -1,0 +1,69 @@
+{
+  "code": 0,
+  "message": "success",
+  "request_id": "824771d8-a9f3-57fa-9dbc-06fe9b5a55b1",
+  "response_id": "824771d8-a9f3-57fa-9dbc-06fe9b5a55b1",
+  "task_status": "COMPLETED",
+  "plant_id": "hangyan",
+  "model": {
+    "model_type": "lightgbm",
+    "model_name": "lightgbm",
+    "model_version": "1",
+    "scale_name": "single_point"
+  },
+  "task": {
+    "task_type": "pv_power_forecast",
+    "forecast_type": "point",
+    "forecast_scale": "single_point",
+    "prediction_length": 4,
+    "freq": "15min"
+  },
+  "summary": {
+    "response_time": "2026-07-22T14:02:56.025054+00:00",
+    "model_inference_time_ms": 44.926958973519504,
+    "n_results": 4
+  },
+  "results": [
+    {
+      "target_time": "2026-04-30T13:03:00",
+      "issue_time": "2026-04-30T13:02:00",
+      "horizon_min": 1,
+      "pred_power": 98.32039132095647,
+      "pred_p10": 96.36553845091089,
+      "pred_p90": 100.27524419100206,
+      "model_group": "h1",
+      "single_point_route": "lightgbm"
+    },
+    {
+      "target_time": "2026-04-30T13:04:00",
+      "issue_time": "2026-04-30T13:02:00",
+      "horizon_min": 2,
+      "pred_power": 97.39936847566973,
+      "pred_p10": 94.14044054288922,
+      "pred_p90": 100.65829640845024,
+      "model_group": "h2",
+      "single_point_route": "lightgbm"
+    },
+    {
+      "target_time": "2026-04-30T13:07:00",
+      "issue_time": "2026-04-30T13:02:00",
+      "horizon_min": 5,
+      "pred_power": 93.00930271597551,
+      "pred_p10": 87.47376865758187,
+      "pred_p90": 98.54483677436914,
+      "model_group": "h5",
+      "single_point_route": "lightgbm"
+    },
+    {
+      "target_time": "2026-04-30T13:17:00",
+      "issue_time": "2026-04-30T13:02:00",
+      "horizon_min": 15,
+      "pred_power": 90.88119994851206,
+      "pred_p10": 81.98350341381472,
+      "pred_p90": 99.77889648320941,
+      "model_group": "h15",
+      "single_point_route": "lightgbm"
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,5 @@
+2026-07-22 22:07:52,132 INFO:solar_power_forecast.pipeline.forecast_pipeline:Writing pipeline train log to outputs/lightgbm/short_term/hangyan/logs/train.log
+2026-07-22 22:07:52,132 INFO:solar_power_forecast.pipeline.forecast_pipeline:Starting PV pipeline site=hangyan scale=short_term model=lightgbm dataset=/Users/quinnlee/Desktop/Projects/天眼云/data/hangyan/features/hangyan_short_term_dataset.csv output_dir=outputs/lightgbm/short_term/hangyan
+2026-07-22 22:07:59,302 INFO:solar_power_forecast.pipeline.pipeline_output:Saved forecast CSV rows=12096 path=outputs/lightgbm/short_term/hangyan/artifacts/forecast.csv
+2026-07-22 22:07:59,328 INFO:solar_power_forecast.pipeline.pipeline_output:Saved forecast parquet rows=12096 path=outputs/lightgbm/short_term/hangyan/artifacts/forecast.parquet
+2026-07-22 22:07:59,330 INFO:solar_power_forecast.inference.model_manifest:Saved model manifest path=outputs/lightgbm/short_term/hangyan/model/model_manifest.json

@@ -1,0 +1,2 @@
+2026-07-22 22:12:34,673 INFO:solar_power_forecast.pipeline.forecast_pipeline:Writing pipeline train log to outputs/lightgbm/ultra_short/hangyan/logs/train.log
+2026-07-22 22:12:34,673 INFO:solar_power_forecast.pipeline.forecast_pipeline:Starting PV pipeline site=hangyan scale=ultra_short model=lightgbm dataset=/private/var/folders/x9/vwk9lsbx4xx63cr10pv_6jf80000gn/T/pytest-of-quinnlee/pytest-72/test_pipeline_never_auto_build0/missing.csv output_dir=outputs/lightgbm/ultra_short/hangyan

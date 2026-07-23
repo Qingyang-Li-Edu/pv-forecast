@@ -1,0 +1,20 @@
+{
+  "site": "hangyan",
+  "scale": "medium_term",
+  "architecture": "single_model",
+  "model": {
+    "n_rows": 21460,
+    "mae": 22.147736087790626,
+    "rmse": 31.257159604682357,
+    "mape": 2053275.685583097,
+    "east_china_lambda": 71.58440035937967
+  },
+  "smart_persistence": {
+    "n_rows": 21460,
+    "mae": null,
+    "rmse": null,
+    "mape": null,
+    "east_china_lambda": null
+  },
+  "n_rows": 40320
+}

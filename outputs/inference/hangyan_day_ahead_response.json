@@ -1,0 +1,893 @@
+{
+  "code": 0,
+  "message": "success",
+  "request_id": "2d0a4fb5-0af8-5103-ad89-5590d05d2bee",
+  "response_id": "2d0a4fb5-0af8-5103-ad89-5590d05d2bee",
+  "task_status": "COMPLETED",
+  "plant_id": "hangyan",
+  "model": {
+    "model_type": "lightgbm",
+    "model_name": "lightgbm",
+    "model_version": "1",
+    "scale_name": "day_ahead"
+  },
+  "task": {
+    "task_type": "pv_power_forecast",
+    "forecast_type": "point",
+    "forecast_scale": "day_ahead",
+    "prediction_length": 96,
+    "freq": "15min"
+  },
+  "summary": {
+    "response_time": "2026-07-22T14:02:56.100877+00:00",
+    "model_inference_time_ms": 13.214707956649363,
+    "n_results": 96
+  },
+  "results": [
+    {
+      "target_time": "2026-04-30T08:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 15,
+      "pred_power": 45.10922255739009,
+      "pred_p10": 27.728307836997754,
+      "pred_p90": 62.49013727778242,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T08:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 30,
+      "pred_power": 50.231106297972175,
+      "pred_p10": 32.850191577579835,
+      "pred_p90": 67.61202101836452,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T08:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 45,
+      "pred_power": 55.38718984810965,
+      "pred_p10": 32.192196453228114,
+      "pred_p90": 78.58218324299119,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T09:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 60,
+      "pred_power": 59.04254800597319,
+      "pred_p10": 34.91513811036993,
+      "pred_p90": 83.16995790157645,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T09:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 75,
+      "pred_power": 62.6984015081617,
+      "pred_p10": 38.49793081760702,
+      "pred_p90": 86.89887219871639,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T09:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 90,
+      "pred_power": 65.72122144723897,
+      "pred_p10": 33.90424468125701,
+      "pred_p90": 97.53819821322094,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T09:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 105,
+      "pred_power": 67.24621892619014,
+      "pred_p10": 35.429242160208176,
+      "pred_p90": 99.0631956921721,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T10:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 120,
+      "pred_power": 69.65364021939182,
+      "pred_p10": 36.79692358169138,
+      "pred_p90": 102.51035685709226,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T10:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 135,
+      "pred_power": 72.00505205457054,
+      "pred_p10": 39.148335416870104,
+      "pred_p90": 104.86176869227097,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T10:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 150,
+      "pred_power": 74.031875743088,
+      "pred_p10": 39.92349991062799,
+      "pred_p90": 108.140251575548,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T10:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 165,
+      "pred_power": 76.3444007562795,
+      "pred_p10": 39.14567183849784,
+      "pred_p90": 113.54312967406116,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T11:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 180,
+      "pred_power": 78.63226499891667,
+      "pred_p10": 41.43353608113501,
+      "pred_p90": 115.83099391669833,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T11:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 195,
+      "pred_power": 79.88060841844569,
+      "pred_p10": 42.68187950066403,
+      "pred_p90": 117.07933733622735,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T11:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 210,
+      "pred_power": 80.67859769475373,
+      "pred_p10": 43.479868776972076,
+      "pred_p90": 117.8773266125354,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T11:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 225,
+      "pred_power": 81.48743178775241,
+      "pred_p10": 44.288702869970756,
+      "pred_p90": 118.68616070553406,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T12:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 240,
+      "pred_power": 80.94168735948163,
+      "pred_p10": 43.742958441699976,
+      "pred_p90": 118.14041627726328,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T12:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 255,
+      "pred_power": 82.304567554907,
+      "pred_p10": 45.10583863712534,
+      "pred_p90": 119.50329647268865,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T12:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 270,
+      "pred_power": 78.58060707205425,
+      "pred_p10": 41.38187815427259,
+      "pred_p90": 115.77933598983591,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T12:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 285,
+      "pred_power": 77.64470694349431,
+      "pred_p10": 40.445978025712655,
+      "pred_p90": 114.84343586127596,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T13:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 300,
+      "pred_power": 75.88915488538387,
+      "pred_p10": 38.690425967602216,
+      "pred_p90": 113.08788380316554,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T13:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 315,
+      "pred_power": 59.448840632483076,
+      "pred_p10": 20.91768126496615,
+      "pred_p90": 97.98,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T13:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 330,
+      "pred_power": 56.898563031798794,
+      "pred_p10": 18.351810456038933,
+      "pred_p90": 95.44531560755865,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T13:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 345,
+      "pred_power": 54.41546308647405,
+      "pred_p10": 15.868710510714187,
+      "pred_p90": 92.96221566223392,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T14:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 360,
+      "pred_power": 49.52344788991265,
+      "pred_p10": 10.976695314152792,
+      "pred_p90": 88.07020046567251,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T14:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 375,
+      "pred_power": 46.75666455345907,
+      "pred_p10": 8.209911977699207,
+      "pred_p90": 85.30341712921893,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T14:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 390,
+      "pred_power": 42.89868138785782,
+      "pred_p10": 4.35192881209796,
+      "pred_p90": 81.44543396361769,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T14:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 405,
+      "pred_power": 39.3332708146326,
+      "pred_p10": 0.7865182388727376,
+      "pred_p90": 77.88002339039247,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T15:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 420,
+      "pred_power": 35.0192980930746,
+      "pred_p10": 0.0,
+      "pred_p90": 73.56605066883446,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T15:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 435,
+      "pred_power": 30.93631120191735,
+      "pred_p10": 0.0,
+      "pred_p90": 69.48306377767722,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T15:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 450,
+      "pred_power": 26.666774938399257,
+      "pred_p10": 0.0,
+      "pred_p90": 65.21352751415913,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T15:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 465,
+      "pred_power": 22.26497254331574,
+      "pred_p10": 0.0,
+      "pred_p90": 60.811725119075604,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T16:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 480,
+      "pred_power": 18.40107005917945,
+      "pred_p10": 0.0,
+      "pred_p90": 56.947822634939314,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T16:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 495,
+      "pred_power": 15.439847755447103,
+      "pred_p10": 0.0,
+      "pred_p90": 53.986600331206965,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T16:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 510,
+      "pred_power": 13.513870849870964,
+      "pred_p10": 0.0,
+      "pred_p90": 52.06062342563082,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T16:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 525,
+      "pred_power": 9.781278561759748,
+      "pred_p10": 0.0,
+      "pred_p90": 48.32803113751961,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T17:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 540,
+      "pred_power": 7.738928497965904,
+      "pred_p10": 0.0,
+      "pred_p90": 46.28568107372576,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T17:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 555,
+      "pred_power": 5.692406730046421,
+      "pred_p10": 0.0,
+      "pred_p90": 44.23915930580628,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T17:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 570,
+      "pred_power": 4.232588825011888,
+      "pred_p10": 0.0,
+      "pred_p90": 42.77934140077175,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T17:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 585,
+      "pred_power": 2.986373632843542,
+      "pred_p10": 0.0,
+      "pred_p90": 41.533126208603406,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T18:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 600,
+      "pred_power": 1.8166586405744376,
+      "pred_p10": 0.0,
+      "pred_p90": 40.3634112163343,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T18:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 615,
+      "pred_power": 0.7424615400779518,
+      "pred_p10": 0.0,
+      "pred_p90": 39.289214115837815,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T18:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 630,
+      "pred_power": 0.013665709876714385,
+      "pred_p10": 0.0,
+      "pred_p90": 38.56041828563657,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T18:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 645,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T19:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 660,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T19:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 675,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T19:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 690,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T19:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 705,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T20:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 720,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T20:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 735,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T20:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 750,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T20:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 765,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T21:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 780,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T21:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 795,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T21:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 810,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T21:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 825,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T22:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 840,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T22:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 855,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T22:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 870,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T22:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 885,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T23:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 900,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T23:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 915,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T23:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 930,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-04-30T23:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 945,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T00:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 960,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T00:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 975,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T00:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 990,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T00:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1005,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T01:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1020,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T01:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1035,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T01:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1050,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T01:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1065,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T02:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1080,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T02:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1095,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T02:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1110,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T02:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1125,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T03:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1140,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T03:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1155,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T03:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1170,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T03:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1185,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T04:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1200,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T04:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1215,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T04:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1230,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T04:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1245,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T05:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1260,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T05:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1275,
+      "pred_power": 0.0,
+      "pred_p10": 0.0,
+      "pred_p90": 38.54675257575986,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T05:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1290,
+      "pred_power": 0.1994479376062024,
+      "pred_p10": 0.0,
+      "pred_p90": 38.74620051336606,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T05:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1305,
+      "pred_power": 1.4841200731606246,
+      "pred_p10": 0.0,
+      "pred_p90": 40.030872648920486,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T06:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1320,
+      "pred_power": 2.844206456138244,
+      "pred_p10": 0.0,
+      "pred_p90": 41.390959031898106,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T06:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1335,
+      "pred_power": 5.087423018055843,
+      "pred_p10": 0.0,
+      "pred_p90": 43.634175593815705,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T06:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1350,
+      "pred_power": 7.173447251761376,
+      "pred_p10": 0.0,
+      "pred_p90": 45.720199827521235,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T06:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1365,
+      "pred_power": 9.695163405128879,
+      "pred_p10": 0.0,
+      "pred_p90": 48.24191598088874,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T07:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1380,
+      "pred_power": 12.44012353446048,
+      "pred_p10": 0.0,
+      "pred_p90": 50.98687611022034,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T07:15:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1395,
+      "pred_power": 15.239329591212229,
+      "pred_p10": 0.0,
+      "pred_p90": 53.78608216697209,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T07:30:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1410,
+      "pred_power": 18.170156257263564,
+      "pred_p10": 0.0,
+      "pred_p90": 56.716908833023425,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T07:45:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1425,
+      "pred_power": 20.977170179289654,
+      "pred_p10": 0.0,
+      "pred_p90": 59.52392275504951,
+      "model_group": "single_model"
+    },
+    {
+      "target_time": "2026-05-01T08:00:00",
+      "issue_time": "2026-04-30T08:00:00",
+      "horizon_min": 1440,
+      "pred_power": 24.94687145529772,
+      "pred_p10": 0.0,
+      "pred_p90": 63.49362403105758,
+      "model_group": "single_model"
+    }
+  ],
+  "warnings": []
+}

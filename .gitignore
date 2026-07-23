@@ -5,23 +5,12 @@ dist/
 build/
 .eggs/
 
-*.pkl
-*.joblib
-
-data/*/raw/**
-data/*/processed/**
-data/*/features/**
-!data/**/raw/.gitkeep
-!data/**/processed/.gitkeep
-!data/**/features/.gitkeep
-
-outputs/
-artifacts/generated/
-
 .DS_Store
 .venv/
 *.egg
 .ipynb_checkpoints/
+.pytest_cache/
+.claude/
 
 行业范例文献/
 两个细则/
