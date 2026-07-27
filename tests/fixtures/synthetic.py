@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import io
+import tarfile
 from pathlib import Path
 
 import numpy as np
@@ -63,6 +65,28 @@ def write_synthetic_weather_labels_csv(path: Path) -> None:
     dates = pd.date_range(START_DATE, periods=N_DAYS, freq="1D")
     frame = pd.DataFrame({"date": dates.strftime("%Y-%m-%d"), "weather_class": ["sunny"] * N_DAYS})
     frame.to_csv(path, index=False)
+
+
+def write_hangyan_algo_tar(
+    batch_dir: Path,
+    folder_name: str,
+    date: str,
+    power_values: list[float],
+) -> Path:
+    folder = batch_dir / folder_name
+    folder.mkdir(parents=True, exist_ok=True)
+    log_text = "".join(
+        f"[{date} 06:{minute:02d}:01.000]NB_2 Name:inverter ESN:test P={power:.6f}\n"
+        for minute, power in enumerate(power_values)
+    )
+
+    archive_path = folder / "06.tar.gz"
+    with tarfile.open(archive_path, mode="w:gz") as archive:
+        payload = log_text.encode("utf-8")
+        info = tarfile.TarInfo(name="06/algo.log")
+        info.size = len(payload)
+        archive.addfile(info, io.BytesIO(payload))
+    return archive_path
 
 
 def base_site_and_time_cfg() -> dict:
