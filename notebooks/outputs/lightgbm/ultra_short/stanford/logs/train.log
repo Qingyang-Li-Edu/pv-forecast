@@ -1,5 +1,0 @@
-2026-07-20 18:44:07,903 INFO:solar_power_forecast.pipeline.forecast_pipeline:Writing pipeline train log to outputs/lightgbm/ultra_short/stanford/logs/train.log
-2026-07-20 18:44:07,903 INFO:solar_power_forecast.pipeline.forecast_pipeline:Starting PV pipeline site=stanford scale=ultra_short model=lightgbm dataset=/Users/quinnlee/Desktop/Projects/天眼云/data/stanford/features/stanford_common_window_ultra_short_dataset.csv output_dir=outputs/lightgbm/ultra_short/stanford
-2026-07-20 18:44:22,107 INFO:solar_power_forecast.pipeline.pipeline_output:Saved forecast CSV rows=32256 path=outputs/lightgbm/ultra_short/stanford/artifacts/forecast.csv
-2026-07-20 18:44:22,176 INFO:solar_power_forecast.pipeline.pipeline_output:Saved forecast parquet rows=32256 path=outputs/lightgbm/ultra_short/stanford/artifacts/forecast.parquet
-2026-07-20 18:44:22,177 INFO:solar_power_forecast.inference.model_manifest:Saved model manifest path=outputs/lightgbm/ultra_short/stanford/model/model_manifest.json

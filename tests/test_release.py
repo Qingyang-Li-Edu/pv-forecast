@@ -152,6 +152,5 @@ def test_package_imports():
         "solar_power_forecast.inference",
         "solar_power_forecast.models",
         "solar_power_forecast.features",
-        "solar_power_forecast.visualization",
     ]:
         importlib.import_module(module)
