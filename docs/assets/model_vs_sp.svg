@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820" role="img" aria-labelledby="title desc">
+  <title id="title">21 天共同测试集 LightGBM 与 Smart Persistence 的 BAF 华东 lambda 对比</title>
+  <desc id="desc">两站点五个尺度均有 Smart Persistence 基线。LightGBM 在十组中的七组高于基线；杭研日前、短期和中期低于基线。</desc>
+  <style>
+    text { font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 0; fill: #172033; }
+    .title { font-size: 27px; font-weight: 600; }
+    .tick { font-size: 13px; fill: #526174; }
+    .value { font-size: 12px; font-weight: 600; }
+    .grid { stroke: #dbe3ec; stroke-width: 1; }
+  </style>
+  <rect width="1600" height="820" fill="#f8fafc"/>
+  <text x="64" y="48" class="title">LightGBM 与 Smart Persistence：21 天共同测试集</text>
+  <text x="64" y="77" class="tick">BAF · generation-only 华东 λ · 两站点各自连续 21 天窗口</text>
+  <rect x="1175" y="38" width="16" height="16" fill="#0f766e"/><text x="1200" y="52" class="tick">LightGBM</text>
+  <rect x="1310" y="38" width="16" height="16" fill="#f59e0b"/><text x="1335" y="52" class="tick">Smart Persistence</text>
+  <line x1="105" y1="120" x2="105" y2="620" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="105" y1="620" x2="1550" y2="620" stroke="#64748b" stroke-width="1.5"/>
+  <g>
+    <line x1="105" y1="120" x2="1550" y2="120" class="grid"/><text x="66" y="125" class="tick">100</text>
+    <line x1="105" y1="203" x2="1550" y2="203" class="grid"/><text x="75" y="208" class="tick">95</text>
+    <line x1="105" y1="287" x2="1550" y2="287" class="grid"/><text x="75" y="292" class="tick">90</text>
+    <line x1="105" y1="370" x2="1550" y2="370" class="grid"/><text x="75" y="375" class="tick">85</text>
+    <line x1="105" y1="453" x2="1550" y2="453" class="grid"/><text x="75" y="458" class="tick">80</text>
+    <line x1="105" y1="537" x2="1550" y2="537" class="grid"/><text x="75" y="542" class="tick">75</text>
+    <line x1="105" y1="620" x2="1550" y2="620" class="grid"/><text x="75" y="625" class="tick">70</text>
+  </g>
+
+  <g fill="#0f766e">
+    <rect x="142" y="194" width="38" height="426"/><rect x="287" y="256" width="38" height="364"/>
+    <rect x="432" y="402" width="38" height="218"/><rect x="577" y="576" width="38" height="44"/>
+    <rect x="722" y="569" width="38" height="51"/><rect x="867" y="166" width="38" height="454"/>
+    <rect x="1012" y="217" width="38" height="403"/><rect x="1157" y="262" width="38" height="358"/>
+    <rect x="1302" y="275" width="38" height="345"/><rect x="1447" y="276" width="38" height="344"/>
+  </g>
+  <g fill="#f59e0b">
+    <rect x="184" y="200" width="38" height="420"/><rect x="329" y="267" width="38" height="353"/>
+    <rect x="474" y="368" width="38" height="252"/><rect x="619" y="398" width="38" height="222"/>
+    <rect x="764" y="398" width="38" height="222"/><rect x="909" y="169" width="38" height="451"/>
+    <rect x="1054" y="234" width="38" height="386"/><rect x="1199" y="446" width="38" height="174"/>
+    <rect x="1344" y="446" width="38" height="174"/><rect x="1489" y="446" width="38" height="174"/>
+  </g>
+  <g class="value" text-anchor="middle">
+    <text x="161" y="187">95.54</text><text x="203" y="193">95.20</text>
+    <text x="306" y="249">91.87</text><text x="348" y="260">91.18</text>
+    <text x="451" y="395">83.06</text><text x="493" y="361">85.14</text>
+    <text x="596" y="569">72.62</text><text x="638" y="391">83.34</text>
+    <text x="741" y="562">73.03</text><text x="783" y="391">83.34</text>
+    <text x="886" y="159">97.25</text><text x="928" y="162">97.09</text>
+    <text x="1031" y="210">94.17</text><text x="1073" y="227">93.13</text>
+    <text x="1176" y="255">91.48</text><text x="1218" y="439">80.43</text>
+    <text x="1321" y="268">90.69</text><text x="1363" y="439">80.42</text>
+    <text x="1466" y="269">90.67</text><text x="1508" y="439">80.42</text>
+  </g>
+  <g class="tick" text-anchor="middle">
+    <text x="182" y="650">杭研</text><text x="182" y="670">单点</text>
+    <text x="327" y="650">杭研</text><text x="327" y="670">超短</text>
+    <text x="472" y="650">杭研</text><text x="472" y="670">日前</text>
+    <text x="617" y="650">杭研</text><text x="617" y="670">短期</text>
+    <text x="762" y="650">杭研</text><text x="762" y="670">中期</text>
+    <text x="907" y="650">Stanford</text><text x="907" y="670">单点</text>
+    <text x="1052" y="650">Stanford</text><text x="1052" y="670">超短</text>
+    <text x="1197" y="650">Stanford</text><text x="1197" y="670">日前</text>
+    <text x="1342" y="650">Stanford</text><text x="1342" y="670">短期</text>
+    <text x="1487" y="650">Stanford</text><text x="1487" y="670">中期</text>
+  </g>
+  <rect x="393" y="712" width="650" height="64" rx="6" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="416" y="738" class="value">杭研：单点、超短期领先；日前、短期、中期仍低于持续性基线</text>
+  <text x="416" y="761" class="tick">Stanford：五个尺度均高于 Smart Persistence</text>
+  <text x="1085" y="738" class="tick">模型值：两份主报告</text>
+  <text x="1085" y="761" class="tick">基线值：同窗口 forecast.parquet</text>
+</svg>

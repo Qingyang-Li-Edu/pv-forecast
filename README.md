@@ -25,6 +25,15 @@
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
+# 标准化原始数据
+export RAW_DATA_ROOT=/path/to/raw-data
+solar-forecast ingest configs/ingest/hangyan.yaml
+solar-forecast ingest configs/ingest/stanford.yaml
+
+# 拉取天气并构建特征数据集
+solar-forecast fetch-weather configs/dataset_build/hangyan_day_ahead.yaml
+solar-forecast build-dataset configs/dataset_build/hangyan_day_ahead.yaml --scale day_ahead
+
 # 运行单个实验
 solar-forecast run-config configs/hangyan_day_ahead.yaml
 
@@ -32,22 +41,22 @@ solar-forecast run-config configs/hangyan_day_ahead.yaml
 solar-forecast multi-run configs/hangyan_single_point.yaml configs/hangyan_ultra_short.yaml configs/hangyan_day_ahead.yaml configs/hangyan_short_term.yaml configs/hangyan_medium_term.yaml configs/stanford_single_point.yaml configs/stanford_ultra_short.yaml configs/stanford_day_ahead.yaml configs/stanford_short_term.yaml configs/stanford_medium_term.yaml
 ```
 
-## 预期指标
+## 21 天共同测试集指标
 
-| 实验 | RMSE (kW) | λ (%) |
-|------|-----------|-------|
-| hangyan/single_point | 7.12 | 93.53 |
-| hangyan/ultra_short | 12.63 | 88.51 |
-| hangyan/day_ahead | 18.63 | 83.06 |
-| hangyan/short_term | 33.50 | 69.55 |
-| hangyan/medium_term | 31.26 | 71.58 |
-| stanford/single_point | 1.33 | 95.59 |
-| stanford/ultra_short | 2.07 | 93.12 |
-| stanford/day_ahead | 2.51 | 91.68 |
-| stanford/short_term | 2.83 | 90.61 |
-| stanford/medium_term | 3.01 | 90.00 |
+| 实验 | BAF RMSE (kW) | BAF λ (%) |
+|------|---------------|-----------|
+| hangyan/single_point | 4.907 | 95.54 |
+| hangyan/ultra_short | 8.940 | 91.87 |
+| hangyan/day_ahead | 18.631 | 83.06 |
+| hangyan/short_term | 30.114 | 72.62 |
+| hangyan/medium_term | 29.664 | 73.03 |
+| stanford/single_point | 0.828 | 97.25 |
+| stanford/ultra_short | 1.755 | 94.17 |
+| stanford/day_ahead | 2.563 | 91.48 |
+| stanford/short_term | 2.801 | 90.69 |
+| stanford/medium_term | 2.808 | 90.67 |
 
-λ = (1 − RMSE / 装机容量) × 100%，仅在发电时段计算。
+BAF 对每个目标时刻选择最近一次可用预测。λ = (1 − RMSE / 装机容量) × 100%，仅在发电时段计算。杭研窗口为 2026-04-20 至 2026-05-10，Stanford 窗口为 2019-10-05 至 2019-10-25。
 
 ## 测试
 
@@ -55,13 +64,15 @@ solar-forecast multi-run configs/hangyan_single_point.yaml configs/hangyan_ultra
 pytest tests/ -x -q
 ```
 
-122 个测试，含 10 个端到端 pipeline 测试（离线/在线预测一致性校验）。
+90 个测试，覆盖 unit 与 integration；端到端测试包含离线/在线预测一致性校验。
 
 ## 文档
 
 | 文档 | 内容 |
 |------|------|
+| [数据处理全链路](docs/01_数据处理全链路.md) | Ingest、Enrich、Build、数据契约和流程图 |
+| [模型训练与评估](docs/02_模型训练与评估.md) | 预测尺度、三种架构、训练流程、指标和在线推理 |
+| [方法有效性分析](docs/03_方法有效性分析.md) | 天气分组、跨站点、基线对比、电网口径和已知边界 |
 | [项目复现指南](docs/项目复现指南.md) | 环境搭建、运行步骤、输出结构、常见问题 |
 | [算法澄清文档](docs/算法澄清文档.md) | CSI 定义、3 种模型架构、特征工程、训练流程、在线推理接口 |
-| [代码修改计划](docs/代码修改计划.md) | 架构重构记录（BaseForecastModel ABC、模型注册表、数据契约） |
-| [数据构建流程](docs/Dataset_Build_Pipeline.md) | 从原始数据到特征 Parquet 的加工流程 |
+| [旧数据构建入口](docs/Dataset_Build_Pipeline.md) | 重定向至数据处理全链路 |
