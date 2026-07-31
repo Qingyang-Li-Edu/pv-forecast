@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import logging
+
 import numpy as np
 import pandas as pd
 import pvlib
+
+logger = logging.getLogger(__name__)
 
 
 def solar_position_and_clear_sky(
@@ -47,11 +51,49 @@ def add_csi(
     p_clear_col: str,
     csi_col: str = "csi",
     clip_max: float = 1.5,
+    raw_csi_col: str | None = None,
 ) -> pd.DataFrame:
+    """Add model CSI and, optionally, an unclipped daytime CSI for QA.
+
+    Clear-sky power at night is zero, so a PV/clear-sky ratio has no physical
+    meaning then.  The model receives a deterministic zero CSI for those rows;
+    the optional raw column keeps only daytime ratios for anomaly checks.
+    """
     out = pv.copy()
-    out[csi_col] = out[power_col].to_numpy(dtype=np.float64) / np.maximum(
-        out[p_clear_col].to_numpy(dtype=np.float64),
-        1e-3,
-    )
-    out[csi_col] = out[csi_col].clip(0.0, clip_max)
+    power = out[power_col].to_numpy(dtype=np.float64)
+    clear_power = out[p_clear_col].to_numpy(dtype=np.float64)
+    is_daytime = clear_power > 0.0
+
+    raw_csi = np.full(len(out), np.nan, dtype=np.float64)
+    np.divide(power, clear_power, out=raw_csi, where=is_daytime)
+    if raw_csi_col:
+        out[raw_csi_col] = raw_csi
+
+    model_csi = np.clip(raw_csi, 0.0, clip_max)
+    model_csi[clear_power <= 0.0] = 0.0
+    out[csi_col] = model_csi
+    return out
+
+
+def flag_csi_outliers(
+    pv: pd.DataFrame,
+    *,
+    csi_col: str = "csi",
+    solar_elevation_col: str = "solar_elevation",
+    csi_upper: float = 1.5,
+) -> pd.DataFrame:
+    """Add is_csi_outlier column: daytime CSI exceeding csi_upper.
+
+    Does not filter rows — used for QA logging only.
+    """
+    out = pv.copy()
+    is_daytime = out[solar_elevation_col] > 0
+    out["is_csi_outlier"] = is_daytime & (out[csi_col] > csi_upper)
+    n_outlier = int(out["is_csi_outlier"].sum())
+    n_daytime = int(is_daytime.sum())
+    if n_outlier > 0:
+        logger.warning(
+            "CSI outliers: %d / %d daytime records (%.1f%%) exceed %.2f",
+            n_outlier, n_daytime, 100.0 * n_outlier / max(n_daytime, 1), csi_upper,
+        )
     return out

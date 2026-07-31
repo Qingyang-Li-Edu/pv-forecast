@@ -1,30 +1,37 @@
 # Build config for stanford_medium_term. Run with:
 #   solar-forecast fetch-weather configs/dataset_build/stanford_medium_term.yaml
-#   solar-forecast build-dataset configs/dataset_build/stanford_medium_term.yaml --scale day_ahead
+#   solar-forecast fetch-nwp configs/dataset_build/stanford_medium_term.yaml
+#   solar-forecast build-dataset configs/dataset_build/stanford_medium_term.yaml
 project:
   name: stanford_medium_term
+  scale: medium_term
   timezone: America/Los_Angeles
   random_seed: 42
 
 paths:
-  pv_path: ${data_root}/stanford/raw/pv_all.csv
-  weather_label_path: ${data_root}/stanford/raw/weather_labels_auto.csv
-  weather_source_path: ${data_root}/stanford/raw/weather_full.csv
-  weather_extended_path: ${data_root}/stanford/raw/weather_full.csv
-  dataset_path: ${data_root}/stanford/features/stanford_medium_term_dataset.csv
+  pv_path: ${data_root}/stanford/source/pv.csv
+  weather_label_path: ${data_root}/stanford/source/weather_labels.csv
+  weather_source_path: ${data_root}/stanford/source/weather_obs.csv
+  weather_nwp_path: ${data_root}/stanford/source/weather_nwp.csv
+  weather_extended_path: ${data_root}/stanford/source/weather_obs.csv
+  source_dir: ${data_root}/stanford/source
+  cloud_dir: ${data_root}/stanford/cloud
+  dataset_dir: ${data_root}/stanford/dataset
+  dataset_path: ${data_root}/stanford/dataset/medium_term.csv
   feature_manifest_path: ${output_root}/dataset_build/stanford/medium_term/manifest.json
 
 site:
   latitude: 37.4275
   longitude: -122.1697
-  altitude_m: 20
+  altitude_m: 23
   capacity_kw: 30.1
 
 time:
-  start: '2017-01-01'
-  end: '2019-12-31'
-  pv_frequency: 15min
+  start: '2017-03-09'
+  end: '2019-10-27'
+  pv_frequency: 1min
   pv_timestamp_format: null
+  forecast_frequency: 15min
   issue_hours_local: [8, 20]
   horizon_minutes: [15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270,
     285, 300, 315, 330, 345, 360, 375, 390, 405, 420, 435, 450, 465, 480, 495, 510, 525, 540,
@@ -79,17 +86,22 @@ time:
     13515, 13530, 13545, 13560, 13575, 13590, 13605, 13620, 13635, 13650, 13665, 13680, 13695, 13710, 13725, 13740, 13755, 13770,
     13785, 13800, 13815, 13830, 13845, 13860, 13875, 13890, 13905, 13920, 13935, 13950, 13965, 13980, 13995, 14010, 14025, 14040,
     14055, 14070, 14085, 14100, 14115, 14130, 14145, 14160, 14175, 14190, 14205, 14220, 14235, 14250, 14265, 14280, 14295, 14310,
-    14325, 14340, 14355, 14370, 14385, 14400]
+    14325, 14340, 14355, 14370, 14385, 14400,
+    14415, 14430, 14445, 14460, 14475, 14490, 14505, 14520, 14535, 14550, 14565, 14580, 14595, 14610, 14625, 14640,
+    14655, 14670, 14685, 14700, 14715, 14730, 14745, 14760, 14775, 14790, 14805, 14820, 14835, 14850, 14865, 14880,
+    14895, 14910, 14925, 14940, 14955, 14970, 14985, 15000, 15015, 15030, 15045, 15060, 15075, 15090, 15105, 15120,
+    15135, 15150, 15165, 15180, 15195, 15210, 15225, 15240, 15255, 15270, 15285, 15300, 15315, 15330, 15345, 15360]
 
 split:
   test_dates:
-    contiguous: [                 '2019-10-01', '2019-10-02', '2019-10-03', '2019-10-04', '2019-10-05',
+    contiguous: ['2019-10-05',
                  '2019-10-06', '2019-10-07', '2019-10-08', '2019-10-09', '2019-10-10',
                  '2019-10-11', '2019-10-12', '2019-10-13', '2019-10-14', '2019-10-15',
                  '2019-10-16', '2019-10-17', '2019-10-18', '2019-10-19', '2019-10-20',
-                 '2019-10-21', '2019-10-22', '2019-10-23', '2019-10-24', '2019-10-25',
-                 '2019-10-26', '2019-10-27', '2019-10-28', '2019-10-29', '2019-10-30',
-                 '2019-10-31']
+                 '2019-10-21', '2019-10-22', '2019-10-23', '2019-10-24', '2019-10-25']
+  validation_strategy:
+    type: last_n_days
+    n_days: 20
 
 clear_sky:
   model: ineichen
@@ -98,8 +110,8 @@ clear_sky:
   pred_csi_clip_max: 1.25
 
 weather_fetch:
-  start_date: '2017-01-01'
-  end_date: '2019-12-31'
+  start_date: '2017-03-09'
+  end_date: '2019-10-27'
   hourly_vars: [shortwave_radiation, direct_radiation, diffuse_radiation, direct_normal_irradiance,
     temperature_2m, relative_humidity_2m, wind_speed_10m, wind_direction_10m, cloud_cover,
     cloud_cover_low, cloud_cover_mid, cloud_cover_high, precipitation]

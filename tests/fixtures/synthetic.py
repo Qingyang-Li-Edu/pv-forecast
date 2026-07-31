@@ -53,6 +53,7 @@ def write_synthetic_weather_csv(path: Path) -> None:
     frame["cloud_cover_mid"] = rng.uniform(0, 100, len(timestamps))
     frame["cloud_cover_high"] = rng.uniform(0, 100, len(timestamps))
     frame["shortwave_radiation"] = rng.uniform(0, 900, len(timestamps))
+    frame["direct_radiation"] = rng.uniform(0, 800, len(timestamps))
     frame["direct_normal_irradiance"] = rng.uniform(0, 800, len(timestamps))
     frame["diffuse_radiation"] = rng.uniform(0, 300, len(timestamps))
     frame["temperature_2m"] = rng.uniform(10, 25, len(timestamps))

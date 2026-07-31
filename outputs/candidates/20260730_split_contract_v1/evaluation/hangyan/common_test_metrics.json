@@ -1,0 +1,54 @@
+{
+  "site": "hangyan",
+  "selection": "latest_issue_per_target_time",
+  "common_target_times": 1691,
+  "generation_target_times": 779,
+  "metrics": [
+    {
+      "scale": "single_point",
+      "n_rows": 779,
+      "rmse_kw": 5.317918083835355,
+      "accuracy_pct": 95.16552901469512,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.7445442875481386,
+      "mean_interval_width_kw": 4.169537054351694
+    },
+    {
+      "scale": "ultra_short",
+      "n_rows": 779,
+      "rmse_kw": 11.261958648434419,
+      "accuracy_pct": 89.76185577415052,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.7907573812580231,
+      "mean_interval_width_kw": 19.366707977068174
+    },
+    {
+      "scale": "day_ahead",
+      "n_rows": 779,
+      "rmse_kw": 11.191497785222676,
+      "accuracy_pct": 89.82591110434302,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.5481386392811296,
+      "mean_interval_width_kw": 22.563996418262253
+    },
+    {
+      "scale": "short_term",
+      "n_rows": 779,
+      "rmse_kw": 11.4370376939469,
+      "accuracy_pct": 89.60269300550281,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.5314505776636713,
+      "mean_interval_width_kw": 24.442208538832375
+    },
+    {
+      "scale": "medium_term",
+      "n_rows": 779,
+      "rmse_kw": 10.986300428122023,
+      "accuracy_pct": 90.0124541562527,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.5340179717586649,
+      "mean_interval_width_kw": 27.525758125001097
+    }
+  ],
+  "run_id": "20260730_split_contract_v1"
+}

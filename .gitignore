@@ -15,3 +15,9 @@ build/
 行业范例文献/
 两个细则/
 .tmp_feature_parity/
+
+archive/
+outputs/staging/
+data/*/cloud/
+data/*/dataset/
+data/*/source/

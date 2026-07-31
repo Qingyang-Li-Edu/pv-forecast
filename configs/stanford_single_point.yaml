@@ -6,12 +6,12 @@ site_name: stanford
 scale_name: single_point
 
 data:
-  path: ${data_root}/stanford/features/stanford_common_window_single_point_dataset.csv
+  path: ${data_root}/stanford/dataset/single_point.csv
   csi_clip_max: 1.5
 
 scale:
   name: single_point
-  freq: 15min
+  freq: 1min
   horizon_minutes: [1, 2, 5, 15]
   prediction_length: 4
   description: "21天共同测试集单点预测：1/2/5/15 分钟 per-horizon residual LightGBM。"
@@ -84,9 +84,9 @@ model:
   - cloud_thickness_proxy_diff_5m
   - cloud_thickness_proxy_diff_15m
   - cloud_thickness_proxy_slope_15m
-  - weather_soft_0
-  - weather_soft_1
-  - weather_soft_2
+  - weather_prev_day_soft_0
+  - weather_prev_day_soft_1
+  - weather_prev_day_soft_2
   - p_clear_target
   - target_solar_elevation
   - hour_sin

@@ -2,9 +2,9 @@
 
 from solar_power_forecast.data.data_loader import CSVLoadDataLoader, PVFeatureDataLoader
 from solar_power_forecast.data.data_schema import PVForecastDataset
-from solar_power_forecast.data.day_ahead_builder import build_day_ahead_dataset
-from solar_power_forecast.data.ultra_short_builder import build_ultra_short_dataset
-from solar_power_forecast.data.weather_client import fetch_open_meteo_archive
+from solar_power_forecast.data.long_horizon_dataset import build_day_ahead_dataset
+from solar_power_forecast.data.short_horizon_dataset import build_ultra_short_dataset
+from solar_power_forecast.data.weather_download import fetch_open_meteo_archive, fetch_open_meteo_nwp
 
 __all__ = [
     "CSVLoadDataLoader",
@@ -13,4 +13,5 @@ __all__ = [
     "build_day_ahead_dataset",
     "build_ultra_short_dataset",
     "fetch_open_meteo_archive",
+    "fetch_open_meteo_nwp",
 ]

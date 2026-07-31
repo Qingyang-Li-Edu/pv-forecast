@@ -1,0 +1,2 @@
+2026-07-30 17:43:56,461 WARNING:solar_power_forecast.pipeline.forecast_pipeline:Stanford medium-term coverage audit incomplete (expected 10-day horizon cap vs actual 10.67-day model horizon); training continues: 0/21 complete days, 378/420 complete curves
+2026-07-30 17:44:37,180 INFO:solar_power_forecast.inference.model_manifest:Saved model manifest file=model_manifest.json

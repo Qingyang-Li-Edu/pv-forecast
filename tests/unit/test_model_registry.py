@@ -1,23 +1,24 @@
 """Tests for model registry."""
 
+from types import SimpleNamespace
+
 import pytest
 
 from solar_power_forecast.models.model_registry import (
-    _MODEL_REGISTRY,
+    SUPPORTED_MODELS,
     build_model,
     require_supported_model,
 )
-from solar_power_forecast.models.base_forecaster import BaseForecastModel
-from solar_power_forecast.models.lightgbm_forecaster import PVLightGBMForecaster
+from solar_power_forecast.models.lightgbm_training import PVLightGBMForecaster
 
 
-def test_lightgbm_registered():
-    assert "lightgbm" in _MODEL_REGISTRY
-    assert _MODEL_REGISTRY["lightgbm"] is PVLightGBMForecaster
+def test_supported_models_match_public_training_contract():
+    assert SUPPORTED_MODELS == {"lightgbm"}
 
 
 def test_require_supported_model_passes():
-    require_supported_model("lightgbm")
+    for name in SUPPORTED_MODELS:
+        require_supported_model(name)
 
 
 def test_require_supported_model_raises():
@@ -33,6 +34,18 @@ def test_build_model_unknown_raises():
         build_model(FakeConfig())
 
 
-def test_all_registered_models_are_subclasses():
-    for name, cls in _MODEL_REGISTRY.items():
-        assert issubclass(cls, BaseForecastModel), f"{name} -> {cls} is not a BaseForecastModel"
+def test_build_model_returns_current_lightgbm_forecaster_contract():
+    config = SimpleNamespace(
+        model=SimpleNamespace(
+            name="lightgbm",
+            features=("signal",),
+            architecture="single_model",
+        )
+    )
+
+    model = build_model(config)
+
+    assert isinstance(model, PVLightGBMForecaster)
+    assert model.config is config
+    for method_name in ("fit", "predict", "save", "required_feature_columns"):
+        assert callable(getattr(model, method_name))

@@ -1,0 +1,54 @@
+{
+  "site": "stanford",
+  "selection": "latest_issue_per_target_time",
+  "common_target_times": 2016,
+  "generation_target_times": 907,
+  "metrics": [
+    {
+      "scale": "single_point",
+      "n_rows": 907,
+      "rmse_kw": 1.0609551020827932,
+      "accuracy_pct": 96.47523221899405,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.6725468577728776,
+      "mean_interval_width_kw": 0.6530570969694309
+    },
+    {
+      "scale": "ultra_short",
+      "n_rows": 907,
+      "rmse_kw": 1.8597807381349944,
+      "accuracy_pct": 93.82132645137877,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.6725468577728776,
+      "mean_interval_width_kw": 2.318905665704588
+    },
+    {
+      "scale": "day_ahead",
+      "n_rows": 907,
+      "rmse_kw": 2.321905690506767,
+      "accuracy_pct": 92.2860276062898,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.6052921719955898,
+      "mean_interval_width_kw": 3.2243947039379224
+    },
+    {
+      "scale": "short_term",
+      "n_rows": 907,
+      "rmse_kw": 2.1577688693958628,
+      "accuracy_pct": 92.83133265981441,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.74090407938258,
+      "mean_interval_width_kw": 4.140850560531989
+    },
+    {
+      "scale": "medium_term",
+      "n_rows": 907,
+      "rmse_kw": 2.215754437074578,
+      "accuracy_pct": 92.63868957782533,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.6482910694597575,
+      "mean_interval_width_kw": 3.5506429549034304
+    }
+  ],
+  "run_id": "20260729_m0_retrain_v1"
+}

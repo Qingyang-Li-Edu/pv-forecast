@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from solar_power_forecast.evaluation.metrics_cal import (
+from solar_power_forecast.evaluation.metrics import (
     east_china_lambda,
     evaluate_forecast_frame,
     mae,

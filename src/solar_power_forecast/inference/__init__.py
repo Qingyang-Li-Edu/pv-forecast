@@ -1,4 +1,4 @@
-from solar_power_forecast.inference.online_inference_service import (
+from solar_power_forecast.inference.online_inference import (
     OnlineInferenceRequest,
     OnlineInferenceResponse,
     OnlineInferenceTask,

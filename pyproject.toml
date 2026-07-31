@@ -45,3 +45,6 @@ pythonpath = ["src"]
 addopts = "-s"
 log_cli = true
 log_cli_level = "INFO"
+markers = [
+    "external_data: requires RUN_EXTERNAL_DATA_TESTS=1 and attached external source data",
+]

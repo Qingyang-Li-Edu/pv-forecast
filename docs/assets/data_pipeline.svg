@@ -66,7 +66,7 @@
   <text x="578" y="387" class="detail">辐照、云量、温湿度与风速</text>
 
   <rect x="552" y="418" width="335" height="88" rx="6" class="box"/>
-  <text x="578" y="448" class="label">image_physics</text>
+  <text x="578" y="448" class="label">sky_image_features</text>
   <text x="578" y="474" class="detail">太阳邻域、云量与厚度代理</text>
   <text x="578" y="495" class="detail">输入缺失时由配置关闭图像分支</text>
 

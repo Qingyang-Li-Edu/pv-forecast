@@ -1,318 +1,258 @@
-"""End-to-end training, request building, and inference tests."""
+"""End-to-end contract test for one isolated training candidate package."""
 
 from __future__ import annotations
 
 import importlib
 import json
-import logging
-import os
 from pathlib import Path
-from time import perf_counter
 
 import numpy as np
 import pandas as pd
-import pytest
 
-from solar_power_forecast.configs import PipelineConfig
+from solar_power_forecast.configs import (
+    ArtifactConfig,
+    DataSourceConfig,
+    ForecastProfileConfig,
+    ModelSpecConfig,
+    PipelineConfig,
+)
 from solar_power_forecast.inference import (
-    OnlineInferenceResponse,
     OnlineInferenceRequest,
     OnlineInferenceTask,
-    load_online_inference_request,
     run_online_inference,
-    run_online_inference_from_json,
 )
-from solar_power_forecast.inference.model_manifest import load_model_manifest
+from solar_power_forecast.inference.model_package_manifest import load_model_manifest
 from solar_power_forecast.pipeline import PVForecastPipeline
-from solar_power_forecast.utils.build_mock_request_from_csv import build_and_save_mock_request
-from scripts.validate_artifacts import validate_baseline
-from tests.conftest import SCALES, SITES
 
-logger = logging.getLogger(__name__)
 
-PREDICTION_PARITY_TOLERANCE = 1e-6
+RUN_ID = "pipeline-e2e-v1"
+SITE = "hangyan"
+SCALE = "day_ahead"
+HORIZONS = (15, 30)
+PREDICTION_HEADS = ("pred_p10", "pred_power", "pred_p90")
+PARITY_TOLERANCE = 1e-10
 ROOT = Path(__file__).resolve().parents[2]
-_RESULT_CACHE = {}
 
 
-def run_pipeline_case(site: str, scale: str):
-    key = (site, scale)
-    if key in _RESULT_CACHE:
-        return _RESULT_CACHE[key]
+def _config(tmp_path: Path, dataset_path: Path) -> PipelineConfig:
+    return PipelineConfig(
+        site_name=SITE,
+        scale_name=SCALE,
+        data=DataSourceConfig(
+            path=str(dataset_path),
+            site=SITE,
+            plant_id="synthetic-plant",
+            freq="15min",
+            timezone="Asia/Shanghai",
+            capacity_kw=100.0,
+            csi_clip_max=1.5,
+            pred_csi_clip_max=1.5,
+            gate_threshold_kw=0.5,
+        ),
+        scale=ForecastProfileConfig(
+            name=SCALE,
+            freq="15min",
+            horizon_minutes=HORIZONS,
+            prediction_length=len(HORIZONS),
+        ),
+        model=ModelSpecConfig(
+            name="lightgbm",
+            architecture="single_model",
+            target_type="direct_csi",
+            random_state=7,
+            params={
+                "n_estimators": 8,
+                "learning_rate": 0.1,
+                "num_leaves": 7,
+                "min_child_samples": 1,
+                "min_data_in_bin": 1,
+                "random_state": 7,
+                "n_jobs": 1,
+                "verbose": -1,
+            },
+            features=("signal", "csi_issue"),
+        ),
+        output=ArtifactConfig(
+            run_id=RUN_ID,
+            root_dir=str(tmp_path / "outputs"),
+        ),
+        raw={"test": "isolated-pipeline-e2e"},
+    )
 
-    config = PipelineConfig.from_yaml(ROOT / "configs" / f"{site}_{scale}.yaml")
-    if not Path(config.data.path).exists():
-        if "SOLAR_DATA_ROOT" in os.environ:
-            pytest.fail(f"Training dataset unavailable: {config.data.path}")
-        pytest.skip("Set SOLAR_DATA_ROOT to run pipeline integration tests")
+
+def _split_frame(split: str, rows_per_horizon: int) -> pd.DataFrame:
+    rows: list[dict[str, object]] = []
+    split_offset = {"train": 0, "validation": 1_000, "test": 2_000}[split]
+    start = pd.Timestamp("2026-01-01 08:00:00") + pd.Timedelta(minutes=split_offset)
+    for horizon in HORIZONS:
+        for index in range(rows_per_horizon):
+            issue_time = start + pd.Timedelta(minutes=index)
+            signal = float((index % 7) / 10.0 + horizon / 1_000.0)
+            csi_issue = float(0.30 + (index % 5) / 50.0)
+            csi_target = 0.25 + signal * 0.50
+            rows.append(
+                {
+                    "split": split,
+                    "issue_time": issue_time,
+                    "target_time": issue_time + pd.Timedelta(minutes=horizon),
+                    "horizon_min": horizon,
+                    "signal": signal,
+                    "csi_issue": csi_issue,
+                    "csi_target": csi_target,
+                    "p_clear_target": 80.0,
+                    "target": csi_target * 80.0,
+                    "is_generation_time": True,
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def _write_synthetic_dataset(path: Path) -> pd.DataFrame:
+    frame = pd.concat(
+        [
+            _split_frame("train", rows_per_horizon=16),
+            _split_frame("validation", rows_per_horizon=4),
+            _split_frame("test", rows_per_horizon=1),
+        ],
+        ignore_index=True,
+    )
+    frame.to_csv(path, index=False)
+    return frame
+
+
+def test_lightgbm_pipeline_builds_isolated_candidate_with_online_parity(tmp_path: Path) -> None:
+    dataset_path = tmp_path / "synthetic_training.csv"
+    source = _write_synthetic_dataset(dataset_path)
+    config = _config(tmp_path, dataset_path)
+
     result = PVForecastPipeline(config).run()
 
-    # --- offline artifact assertions ---
-    assert result.output_dir == Path("outputs") / "lightgbm" / scale / site
-    assert result.model_path is not None and result.model_path.exists()
-    assert result.manifest_path is not None and result.manifest_path.exists()
-    assert result.forecast_csv_path is not None and result.forecast_csv_path.exists()
-    assert result.forecast_parquet_path is not None and result.forecast_parquet_path.exists()
-    assert result.metrics_path is not None and result.metrics_path.exists()
-    assert result.output_dir.joinpath("logs", "train.log").exists()
+    candidate_dir = (
+        tmp_path
+        / "outputs"
+        / "candidates"
+        / RUN_ID
+        / "lightgbm"
+        / SCALE
+        / SITE
+    )
+    assert result.output_dir == candidate_dir
+    assert result.run_id == RUN_ID
+    assert not hasattr(result, "forecast")
+    assert result.model_path == candidate_dir / "model" / "point_model.joblib"
+    assert result.manifest_path == candidate_dir / "model" / "model_manifest.json"
+    assert result.prediction_records_csv_path == candidate_dir / "artifacts" / "prediction_records.csv"
+    assert result.prediction_records_parquet_path == candidate_dir / "artifacts" / "prediction_records.parquet"
+    assert result.metrics_path == candidate_dir / "artifacts" / "metrics.json"
 
-    metrics = json.loads(result.metrics_path.read_text(encoding="utf-8"))
-    assert {"model", "smart_persistence"}.issubset(metrics)
+    required_paths = (
+        result.model_path,
+        result.manifest_path,
+        result.prediction_records_csv_path,
+        result.prediction_records_parquet_path,
+        result.metrics_path,
+        result.training_summary_path,
+        result.feature_importance_path,
+        candidate_dir / "logs" / "train.log",
+    )
+    assert all(path is not None and path.is_file() for path in required_paths)
 
-    manifest = json.loads(result.manifest_path.read_text(encoding="utf-8"))
-    assert manifest["prediction_length"] == len(manifest["horizon_minutes"])
-    widths = [
-        float(manifest["interval_offsets"][str(int(horizon))])
-        for horizon in manifest["horizon_minutes"]
-        if str(int(horizon)) in manifest["interval_offsets"]
-    ]
-    assert all(b >= a for a, b in zip(widths, widths[1:]))
+    manifest_values = json.loads(result.manifest_path.read_text(encoding="utf-8"))
+    manifest = load_model_manifest(candidate_dir / "model")
+    assert manifest.manifest_version == manifest_values["manifest_version"] == 3
+    assert manifest.run_id == RUN_ID
+    assert manifest.architecture == "single_model"
+    assert set(manifest.model_files) == {"p10", "point", "p90"}
+    assert all((candidate_dir / "model" / relative_path).is_file() for relative_path in manifest.model_files.values())
 
-    forecast = pd.read_parquet(result.forecast_parquet_path)
-    assert not forecast.empty
+    records_csv = pd.read_csv(result.prediction_records_csv_path)
+    records = pd.read_parquet(result.prediction_records_parquet_path)
+    assert len(records_csv) == len(records) == len(HORIZONS)
     assert {
         "issue_time",
         "target_time",
         "horizon_min",
         "target",
-        "pred_power",
-        "baseline_smart_persistence",
-    }.issubset(forecast.columns)
-    assert (forecast["pred_power"] >= 0).all()
+        *PREDICTION_HEADS,
+        "dataset_sha256",
+        "model_manifest_sha256",
+    }.issubset(records.columns)
+    assert (records["pred_p10"] <= records["pred_power"]).all()
+    assert (records["pred_power"] <= records["pred_p90"]).all()
+    core_prediction_columns = [
+        "issue_time",
+        "target_time",
+        "horizon_min",
+        "target",
+        *PREDICTION_HEADS,
+    ]
+    csv_core = records_csv[core_prediction_columns].copy()
+    parquet_core = records[core_prediction_columns].copy()
+    for frame in (csv_core, parquet_core):
+        frame["issue_time"] = pd.to_datetime(frame["issue_time"])
+        frame["target_time"] = pd.to_datetime(frame["target_time"])
+        frame.sort_values(["issue_time", "horizon_min"], inplace=True)
+        frame.reset_index(drop=True, inplace=True)
+    pd.testing.assert_frame_equal(
+        csv_core,
+        parquet_core,
+        check_dtype=False,
+        check_exact=False,
+        rtol=0.0,
+        atol=PARITY_TOLERANCE,
+    )
 
-    # --- online/offline prediction parity ---
-    _check_prediction_parity(result, config)
+    metrics = json.loads(result.metrics_path.read_text(encoding="utf-8"))
+    assert {
+        "raw_generation_time",
+        "east_china_rule",
+        "latest_available",
+        "horizon_curve",
+    }.issubset(metrics)
+    assert metrics["raw_generation_time"]["n_rows"] == len(HORIZONS)
+    train_log = (candidate_dir / "logs" / "train.log").read_text(encoding="utf-8")
+    assert "Saved model manifest file=model_manifest.json" in train_log
+    assert ".tmp-" not in train_log
+    assert str(tmp_path) not in train_log
 
-    _RESULT_CACHE[key] = result
-    return result
-
-
-def _check_prediction_parity(result, config: PipelineConfig) -> None:
-    """Construct request from offline features, run online inference, assert pred_power matches."""
-    model_dir = result.output_dir / "model"
-    manifest = load_model_manifest(model_dir)
-    forecast = result.forecast.copy()
-
-    forecast["issue_time"] = pd.to_datetime(forecast["issue_time"])
-    forecast["target_time"] = pd.to_datetime(forecast["target_time"])
-    forecast["horizon_min"] = forecast["horizon_min"].astype(int)
-
-    test_df = forecast[forecast["split"] == "test"] if "split" in forecast.columns else forecast
-    required_horizons = set(manifest.horizon_minutes)
-
-    window = None
-    for _, group in test_df.groupby("issue_time", sort=True):
-        if len(group) == manifest.prediction_length and set(group["horizon_min"]) == required_horizons:
-            window = group.copy()
-            break
-    assert window is not None, f"No complete test window for parity check ({config.site_name}/{config.scale.name})"
-
-    features = pd.read_csv(config.data.path)
-    features["issue_time"] = pd.to_datetime(features["issue_time"])
-    features["target_time"] = pd.to_datetime(features["target_time"])
-    features["horizon_min"] = features["horizon_min"].astype(int)
-
-    key_cols = ["issue_time", "target_time", "horizon_min"]
-    feature_rows = window[key_cols].merge(features, on=key_cols, how="left")
-
-    req_cols = list(dict.fromkeys(key_cols + list(manifest.required_feature_columns)))
-    feature_rows = feature_rows[[c for c in req_cols if c in feature_rows.columns]]
-
+    test_rows = source.loc[source["split"] == "test"].copy()
     request = OnlineInferenceRequest(
-        request_id=f"parity_{config.site_name}_{config.scale.name}",
-        plant_id=config.data.plant_id or config.site_name,
+        request_id="pipeline-e2e-parity",
+        plant_id=config.data.plant_id,
         task=OnlineInferenceTask(
-            prediction_length=manifest.prediction_length,
-            forecast_scale=manifest.scale_name,
-            freq=manifest.freq,
+            forecast_scale=SCALE,
+            prediction_length=len(HORIZONS),
+            freq=config.scale.freq,
         ),
-        history_features=_frame_to_request_records(feature_rows),
+        history_features=test_rows.to_dict(orient="records"),
     )
-
-    response = run_online_inference(request, model_path=model_dir)
-    online = pd.DataFrame(response.forecast)
-    online["horizon_min"] = online["horizon_min"].astype(int)
-    online = online.sort_values("horizon_min").reset_index(drop=True)
-    offline = window.sort_values("horizon_min").reset_index(drop=True)
-
-    online_pred = online["pred_power"].to_numpy(float)
-    offline_pred = offline["pred_power"].to_numpy(float)
-    assert len(online_pred) == len(offline_pred) == manifest.prediction_length
-
-    max_diff = float(np.max(np.abs(online_pred - offline_pred)))
-    assert max_diff < PREDICTION_PARITY_TOLERANCE, (
-        f"Prediction parity failed ({config.site_name}/{config.scale.name}): "
-        f"max_abs_diff={max_diff:.2e} > tolerance={PREDICTION_PARITY_TOLERANCE:.0e}"
+    online = pd.DataFrame(
+        run_online_inference(request, model_path=candidate_dir / "model").forecast
     )
-    logger.info(
-        "prediction_parity site=%s scale=%s rows=%d max_diff=%.2e",
-        config.site_name, config.scale.name, len(online_pred), max_diff,
+    key_columns = ["issue_time", "target_time", "horizon_min"]
+    for frame in (records, online):
+        frame["issue_time"] = pd.to_datetime(frame["issue_time"])
+        frame["target_time"] = pd.to_datetime(frame["target_time"])
+        frame["horizon_min"] = frame["horizon_min"].astype(int)
+    parity = records[key_columns + list(PREDICTION_HEADS)].merge(
+        online[key_columns + list(PREDICTION_HEADS)],
+        on=key_columns,
+        how="inner",
+        validate="one_to_one",
+        suffixes=("_offline", "_online"),
     )
+    assert len(parity) == len(HORIZONS)
+    for head in PREDICTION_HEADS:
+        np.testing.assert_allclose(
+            parity[f"{head}_online"],
+            parity[f"{head}_offline"],
+            rtol=0.0,
+            atol=PARITY_TOLERANCE,
+        )
 
 
-def _frame_to_request_records(frame: pd.DataFrame) -> list[dict[str, object]]:
-    records = []
-    for rec in frame.to_dict("records"):
-        row = {}
-        for k, v in rec.items():
-            if isinstance(v, pd.Timestamp):
-                row[k] = v.isoformat()
-            elif isinstance(v, np.integer):
-                row[k] = int(v)
-            elif isinstance(v, np.floating):
-                row[k] = float(v)
-            elif isinstance(v, np.bool_):
-                row[k] = bool(v)
-            else:
-                row[k] = v
-        records.append(row)
-    return records
-
-
-def model_path_for(site: str, scale: str) -> Path:
-    return ROOT / "outputs" / "lightgbm" / scale / site / "model"
-
-
-def request_path_for(site: str, scale: str) -> Path:
-    return ROOT / "inputs" / "request" / f"{site}_{scale}_request.json"
-
-
-def response_path_for(site: str, scale: str) -> Path:
-    return ROOT / "outputs" / "inference" / f"{site}_{scale}_response.json"
-
-
-def run_request_json_inference_case(site: str, scale: str) -> None:
-    model_path = model_path_for(site, scale)
-    request_path = request_path_for(site, scale)
-
-    if not model_path.exists():
-        pytest.skip(f"Saved model not available: {model_path}")
-    if not request_path.exists():
-        pytest.skip(f"Request JSON not available: {request_path}")
-
-    total_started = perf_counter()
-    request = load_online_inference_request(request_path)
-    output_path = response_path_for(site, scale)
-    response = run_online_inference_from_json(
-        request_path,
-        model_path=model_path,
-        output_path=output_path,
-    )
-    total_seconds = perf_counter() - total_started
-
-    logger.info(
-        "online_inference_timing site=%s scale=%s total_seconds=%.6f rows=%s",
-        site,
-        scale,
-        total_seconds,
-        len(response.forecast),
-    )
-    _assert_inference_response(request, response)
-    _assert_response_json(output_path, response)
-
-
-def _assert_inference_response(request, response: OnlineInferenceResponse) -> None:
-    assert response.model_type == "lightgbm"
-    assert response.prediction_length == request.task.prediction_length
-    assert response.freq == request.task.freq
-    assert response.request_id == request.request_id
-    assert len(response.forecast) == request.task.prediction_length
-
-    first = response.forecast[0]
-    assert "pred_power" in first
-    assert first["pred_power"] >= 0
-
-    first_feature = request.history_features[0]
-    assert "issue_time" in first_feature
-    assert "target_time" in first_feature
-    assert "horizon_min" in first_feature
-
-
-def _assert_response_json(path: Path, response: OnlineInferenceResponse) -> None:
-    assert path.exists()
-    values = json.loads(path.read_text(encoding="utf-8"))
-    assert values["code"] == 0
-    assert values["request_id"] == response.request_id
-    assert values["response_id"] == response.response_id
-    assert values["task_status"] == "COMPLETED"
-    assert values["plant_id"] == response.plant_id
-    assert values["model"]["model_type"] == response.model_type
-    assert values["model"]["model_name"] == response.model_name
-    assert values["model"]["model_version"] == response.model_version
-    assert values["task"]["task_type"] == "pv_power_forecast"
-    assert values["task"]["forecast_type"] == response.forecast_type
-    assert values["task"]["forecast_scale"] == response.forecast_scale
-    assert values["task"]["prediction_length"] == response.prediction_length
-    assert values["task"]["freq"] == response.freq
-    assert isinstance(values["summary"]["model_inference_time_ms"], float)
-    assert values["summary"]["model_inference_time_ms"] >= 0
-    assert len(values["results"]) == len(response.forecast)
-
-
-CASES = [(site, scale) for site in SITES for scale in SCALES]
-
-
-@pytest.mark.parametrize(
-    "site,scale",
-    CASES,
-    ids=[f"{site}_{scale}" for site, scale in CASES],
-)
-def test_lightgbm_pipeline_e2e(site: str, scale: str):
-    run_pipeline_case(site, scale)
-
-
-@pytest.mark.parametrize("scale", SCALES)
-@pytest.mark.parametrize("site", SITES)
-def test_build_mock_request(site: str, scale: str):
-    config_path = ROOT / "configs" / f"{site}_{scale}.yaml"
-    model_path = model_path_for(site, scale)
-
-    if not config_path.exists():
-        pytest.skip(f"Config not available: {config_path}")
-    if not model_path.exists():
-        pytest.skip(f"Saved model not available: {model_path}")
-    feature_path = PipelineConfig.from_yaml(config_path).data.path
-    if not Path(feature_path).exists():
-        if "SOLAR_DATA_ROOT" in os.environ:
-            pytest.fail(f"Training dataset unavailable: {feature_path}")
-        pytest.skip("Set SOLAR_DATA_ROOT to build mock requests from training features")
-
-    output_path = request_path_for(site, scale)
-    request_path = build_and_save_mock_request(
-        config_path=config_path,
-        model_path=model_path,
-        output_path=output_path,
-    )
-
-    assert request_path == output_path
-    assert request_path.exists()
-
-    values = json.loads(request_path.read_text(encoding="utf-8"))
-    assert values["task"]["task_type"] == "pv_power_forecast"
-    assert values["task"]["forecast_type"] == "point"
-    assert values["task"]["forecast_scale"] == scale
-    assert values["request_id"]
-    assert values["request_time"]
-    assert values["plant_id"] == site
-    assert len(values["history_features"]) == values["task"]["prediction_length"]
-    assert "issue_time" in values["history_features"][0]
-    assert "target_time" in values["history_features"][0]
-    assert "horizon_min" in values["history_features"][0]
-    assert values["trace"]["schema_version"] == "pv_power_forecast.v1"
-
-    request = load_online_inference_request(request_path)
-    assert request.plant_id == site
-    assert request.task.forecast_scale == scale
-
-
-@pytest.mark.parametrize("scale", SCALES)
-@pytest.mark.parametrize("site", SITES)
-def test_online_inference(site: str, scale: str):
-    run_request_json_inference_case(site, scale)
-
-
-def test_pipeline_code_is_orchestration_only():
-    pipeline_text = (ROOT / "src/solar_power_forecast/pipeline/forecast_pipeline.py").read_text(
+def test_pipeline_code_is_orchestration_only() -> None:
+    pipeline_text = (ROOT / "src/solar_power_forecast/pipeline/training_pipeline.py").read_text(
         encoding="utf-8"
     )
     forbidden = (
@@ -330,12 +270,7 @@ def test_pipeline_code_is_orchestration_only():
         assert token not in pipeline_text
 
 
-def test_baseline_artifact_structure_is_portable():
-    report = validate_baseline(ROOT)
-    assert report["ok"], report
-
-
-def test_package_imports():
+def test_package_imports() -> None:
     for module in [
         "solar_power_forecast",
         "solar_power_forecast.configs",

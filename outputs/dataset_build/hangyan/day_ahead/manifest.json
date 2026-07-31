@@ -1,7 +1,14 @@
 {
-  "rows": 13326,
-  "train_rows": 9294,
+  "rows": 13157,
+  "train_rows": 5445,
+  "validation_rows": 3680,
   "test_rows": 4032,
+  "split_counts": {
+    "train": 5445,
+    "test": 4032,
+    "validation": 3680
+  },
+  "freq": "15min",
   "horizons": [
     15,
     30,
@@ -111,6 +118,8 @@
     "csi_rollstd_60",
     "issue_power",
     "p_clear_kw",
+    "is_csi_outlier",
+    "is_interpolated_issue",
     "csi_rollmean_60_at_issue",
     "horizon_step",
     "horizon_min",
@@ -118,6 +127,7 @@
     "target_time",
     "target_date",
     "target",
+    "is_interpolated_target",
     "csi_target",
     "p_clear_target",
     "target_solar_elevation",
@@ -133,6 +143,17 @@
     "obs_diffuse_radiation_issue_hour",
     "obs_direct_normal_irradiance_issue_hour",
     "obs_relative_humidity_2m_issue_hour",
+    "nwp_shortwave_radiation",
+    "nwp_direct_radiation",
+    "nwp_diffuse_radiation",
+    "nwp_direct_normal_irradiance",
+    "nwp_temperature_2m",
+    "nwp_cloud_cover",
+    "nwp_cloud_cover_low",
+    "nwp_cloud_cover_mid",
+    "nwp_cloud_cover_high",
+    "nwp_wind_speed_10m",
+    "nwp_relative_humidity_2m",
     "R_cs_daily_yesterday",
     "R_cs_daily_3d_avg_yesterday",
     "R_cs_daily_7d_avg_yesterday",
@@ -144,21 +165,27 @@
     "weather_class",
     "split"
   ],
+  "time_range": {
+    "issue_start": "2026-02-20 08:00:00",
+    "issue_end": "2026-05-10 20:00:00",
+    "target_start": "2026-02-20 08:15:00",
+    "target_end": "2026-05-10 23:45:00"
+  },
   "gmm": {
     "n_components": 3,
-    "fit_days": 49,
+    "fit_days": 29,
     "centers": [
       [
-        0.48304236238751047,
-        0.018194055658925724
+        0.2040806797477618,
+        0.005550499025481769
       ],
       [
-        0.8399307875971792,
-        0.013840447843649097
+        0.9137755579760061,
+        0.008871089646146203
       ],
       [
-        0.21385533173229498,
-        0.0065947024531401045
+        0.5157477472198,
+        0.0179023378469171
       ]
     ]
   },
@@ -166,5 +193,442 @@
     8,
     20
   ],
-  "dataset_path": "/Users/quinnlee/Desktop/Projects/天眼云/data/hangyan/features/hangyan_day_ahead_24h_dataset.csv"
+  "validation_dates": [
+    "2026-03-22",
+    "2026-03-23",
+    "2026-03-24",
+    "2026-03-25",
+    "2026-03-26",
+    "2026-03-27",
+    "2026-03-28",
+    "2026-03-29",
+    "2026-03-30",
+    "2026-03-31",
+    "2026-04-01",
+    "2026-04-02",
+    "2026-04-04",
+    "2026-04-05",
+    "2026-04-06",
+    "2026-04-07",
+    "2026-04-16",
+    "2026-04-17",
+    "2026-04-18",
+    "2026-04-19"
+  ],
+  "configured_test_dates": [
+    "2026-04-20",
+    "2026-04-21",
+    "2026-04-22",
+    "2026-04-23",
+    "2026-04-24",
+    "2026-04-25",
+    "2026-04-26",
+    "2026-04-27",
+    "2026-04-28",
+    "2026-04-29",
+    "2026-04-30",
+    "2026-05-01",
+    "2026-05-02",
+    "2026-05-03",
+    "2026-05-04",
+    "2026-05-05",
+    "2026-05-06",
+    "2026-05-07",
+    "2026-05-08",
+    "2026-05-09",
+    "2026-05-10"
+  ],
+  "actual_test_target_dates": [
+    "2026-04-20",
+    "2026-04-21",
+    "2026-04-22",
+    "2026-04-23",
+    "2026-04-24",
+    "2026-04-25",
+    "2026-04-26",
+    "2026-04-27",
+    "2026-04-28",
+    "2026-04-29",
+    "2026-04-30",
+    "2026-05-01",
+    "2026-05-02",
+    "2026-05-03",
+    "2026-05-04",
+    "2026-05-05",
+    "2026-05-06",
+    "2026-05-07",
+    "2026-05-08",
+    "2026-05-09",
+    "2026-05-10"
+  ],
+  "missing_test_target_dates": [],
+  "unexpected_test_target_dates": [],
+  "configured_test_date_count": 21,
+  "actual_test_target_date_count": 21,
+  "dataset_path": "/Users/quinnlee/Desktop/Projects/天眼云/data/hangyan/dataset/day_ahead.csv",
+  "nwp_input_contract": {
+    "status": "accepted",
+    "record_shape": "valid_time_series",
+    "join_keys": [
+      "target_time"
+    ],
+    "source_path": "/Users/quinnlee/Desktop/Projects/天眼云/data/hangyan/source/weather_nwp.csv",
+    "source_sha256": "5b45e66106dd41aa1a7d56eea0eb21d6742298c56ce742dd4bee567a5e61a465",
+    "metadata_path": "/Users/quinnlee/Desktop/Projects/天眼云/data/hangyan/source/weather_nwp.meta.json",
+    "metadata_sha256": "867f347739bcd6f3f7c00203a76758c764e8a37e588b3772935e728931a1c719",
+    "source": "historical_forecast",
+    "api_url": "https://historical-forecast-api.open-meteo.com/v1/forecast",
+    "model": "ecmwf_ifs",
+    "required_columns": [
+      "datetime",
+      "shortwave_radiation",
+      "direct_radiation",
+      "diffuse_radiation",
+      "direct_normal_irradiance",
+      "temperature_2m",
+      "cloud_cover",
+      "cloud_cover_low",
+      "cloud_cover_mid",
+      "cloud_cover_high",
+      "wind_speed_10m",
+      "relative_humidity_2m"
+    ],
+    "raw_record_count": 2448,
+    "record_count": 9789,
+    "resample_frequency": "15min",
+    "target_time_range": {
+      "start": "2026-02-20 00:00:00",
+      "end": "2026-06-01 23:00:00"
+    },
+    "issued_fields_available": false
+  },
+  "pv_imputation": {
+    "pv_path": "/Users/quinnlee/Desktop/Projects/天眼云/data/hangyan/source/pv_linear.csv",
+    "pv_sha256": "9a9c971390b6a077471d70f22abd9602b14f5b1375e8bb10f7b0df56d58582b1",
+    "metadata_path": "/Users/quinnlee/Desktop/Projects/天眼云/data/hangyan/source/pv_linear.meta.json",
+    "metadata_sha256": "4e2528494fa7244616a4d03ba733c003f380fc449308f68c6fa2bff562d85c19",
+    "status": "applied",
+    "method": "time_linear",
+    "frequency": "1min",
+    "fill_scope": "internal_missing_runs_only",
+    "max_gap_minutes": 15,
+    "source_path": "data/hangyan/source/pv.csv",
+    "source_sha256": "6b9f93a1d7454dbc4dd7c70f83618b348644f3d4553c0da6c93e90186ff42393",
+    "interpolated_rows": 876,
+    "unfilled_missing_rows": 14683,
+    "data_quality_notice": {
+      "contains_synthetic_values": true,
+      "source_observations_preserved": true,
+      "synthetic_value_flag": "pv_is_interpolated",
+      "formal_score_target_policy": "observed_only",
+      "all_target_score_role": "coverage_diagnostic"
+    },
+    "target_contains_linear_interpolation": true,
+    "dataset_rows": 13157,
+    "interpolated_target_rows": 90,
+    "interpolated_issue_rows": 0,
+    "score_disclosure": {
+      "formal_target_population": "observed_only",
+      "all_target_metrics_role": "coverage_diagnostic",
+      "target_flag_column": "is_interpolated_target"
+    },
+    "splits": {
+      "test": {
+        "rows": 4032,
+        "interpolated_target_rows": 44,
+        "interpolated_issue_rows": 0
+      },
+      "train": {
+        "rows": 5445,
+        "interpolated_target_rows": 46,
+        "interpolated_issue_rows": 0
+      },
+      "validation": {
+        "rows": 3680,
+        "interpolated_target_rows": 0,
+        "interpolated_issue_rows": 0
+      }
+    }
+  },
+  "missing_report": {
+    "label": "day_ahead",
+    "total_rows": 13157,
+    "columns": {
+      "issue_time": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "issue_date": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "csi_issue": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_rollmean_5": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_rollmean_15": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_rollmean_60": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_rollstd_60": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "issue_power": {
+        "n_missing": 183,
+        "pct": 1.39,
+        "strategy": "keep_nan"
+      },
+      "p_clear_kw": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "is_csi_outlier": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "is_interpolated_issue": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "csi_rollmean_60_at_issue": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "horizon_step": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "horizon_min": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "forecast_horizon_min": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "target_time": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "target_date": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "target": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "is_interpolated_target": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "csi_target": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "p_clear_target": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "target_solar_elevation": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "hour_sin": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "hour_cos": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "month_sin": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "month_cos": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "is_generation_time": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "obs_cloud_cover_issue_hour": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "obs_shortwave_radiation_issue_hour": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "obs_temperature_2m_issue_hour": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "obs_wind_speed_10m_issue_hour": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "obs_diffuse_radiation_issue_hour": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "obs_direct_normal_irradiance_issue_hour": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "obs_relative_humidity_2m_issue_hour": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "nwp_shortwave_radiation": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "nwp_direct_radiation": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "nwp_diffuse_radiation": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "nwp_direct_normal_irradiance": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "nwp_temperature_2m": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "nwp_cloud_cover": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "nwp_cloud_cover_low": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "nwp_cloud_cover_mid": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "nwp_cloud_cover_high": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "nwp_wind_speed_10m": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "nwp_relative_humidity_2m": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "R_cs_daily_yesterday": {
+        "n_missing": 192,
+        "pct": 1.46,
+        "strategy": "keep_nan"
+      },
+      "R_cs_daily_3d_avg_yesterday": {
+        "n_missing": 192,
+        "pct": 1.46,
+        "strategy": "keep_nan"
+      },
+      "R_cs_daily_7d_avg_yesterday": {
+        "n_missing": 192,
+        "pct": 1.46,
+        "strategy": "keep_nan"
+      },
+      "VI_60min_yesterday": {
+        "n_missing": 192,
+        "pct": 1.46,
+        "strategy": "keep_nan"
+      },
+      "daily_energy_kwh_yesterday": {
+        "n_missing": 192,
+        "pct": 1.46,
+        "strategy": "keep_nan"
+      },
+      "weather_soft_0": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_uniform"
+      },
+      "weather_soft_1": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_uniform"
+      },
+      "weather_soft_2": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_uniform"
+      },
+      "weather_class": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "split": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      }
+    }
+  }
 }

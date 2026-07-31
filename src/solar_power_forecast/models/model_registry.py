@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from solar_power_forecast.models.base_forecaster import BaseForecastModel
-from solar_power_forecast.models.lightgbm_forecaster import PVLightGBMForecaster
+from solar_power_forecast.models.lightgbm_training import PVLightGBMForecaster
 
 if TYPE_CHECKING:
     from solar_power_forecast.configs import PipelineConfig

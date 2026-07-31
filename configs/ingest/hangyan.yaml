@@ -1,0 +1,38 @@
+project:
+  site: hangyan
+  timezone: Asia/Shanghai
+
+raw_data:
+  root: ${RAW_DATA_ROOT}
+  pv:
+    type: algo_log_archives
+    path: hangyan/pv/raw_data
+    field: NB_2
+    snap_freq: 1min
+
+site:
+  latitude: 30.16955831
+  longitude: 120.1851984
+  altitude_m: 70
+  capacity_kw: 110.0
+
+clear_sky:
+  model: ineichen
+  csi_clip_max: 1.5
+
+time:
+  start: "2026-02-20"
+  end: "2026-06-01"
+
+pv_interpolation:
+  enabled: true
+  source: hangyan/source/pv.csv
+  output: hangyan/source/pv_linear.csv
+  frequency: 1min
+  max_gap_minutes: 15
+
+output:
+  pv: hangyan/source/pv.csv
+  weather: hangyan/source/weather_obs.csv
+  weather_labels: hangyan/source/weather_labels.csv
+  summary_dir: outputs/

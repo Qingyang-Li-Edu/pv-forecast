@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import fnmatch
 import tempfile
 from pathlib import Path
 
@@ -11,6 +12,7 @@ import pandas as pd
 import pytest
 from sklearn.preprocessing import StandardScaler
 
+from solar_power_forecast.configs import ModelSpecConfig
 from solar_power_forecast.features.feature_scaler import (
     DEFAULT_SKIP_PATTERNS,
     FeatureScaler,
@@ -136,6 +138,21 @@ class TestFeatureScalerSkipPatterns:
 
         assert "cloud_coverage_proxy" in scaler.scalers_
         assert "horizon_min" not in scaler.scalers_
+
+    @pytest.mark.parametrize(
+        "skip_patterns",
+        [DEFAULT_SKIP_PATTERNS, ModelSpecConfig().scaling_skip_patterns],
+    )
+    def test_skips_previous_day_weather_soft_probabilities(self, skip_patterns: tuple[str, ...]):
+        column = "weather_prev_day_soft_0"
+        assert any(fnmatch.fnmatch(column, pattern) for pattern in skip_patterns)
+
+        df = _make_sample_df()
+        df[column] = np.linspace(0.0, 1.0, len(df))
+        scaler = FeatureScaler(columns=[column], skip_patterns=skip_patterns)
+        scaler.fit(df)
+
+        assert column not in scaler.scalers_
 
     def test_custom_skip_patterns(self):
         df = _make_sample_df()

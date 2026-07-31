@@ -2,20 +2,26 @@
 # (and, with a different horizon_minutes list, hangyan_medium_term.yaml /
 # hangyan_short_term.yaml). Run with:
 #   solar-forecast fetch-weather configs/dataset_build/hangyan_day_ahead.yaml
-#   solar-forecast build-dataset configs/dataset_build/hangyan_day_ahead.yaml --scale day_ahead
+#   solar-forecast fetch-nwp configs/dataset_build/hangyan_day_ahead.yaml
+#   solar-forecast build-dataset configs/dataset_build/hangyan_day_ahead.yaml
 project:
   name: hangyan_day_ahead
+  scale: day_ahead
   timezone: Asia/Shanghai
   random_seed: 42
 
 paths:
   # Raw PV log CSV: columns `timestamp,pv_power_kw`. Point this anywhere,
   # including an external disk, e.g. /Volumes/ExtDrive/hangyan/pv_all.csv
-  pv_path: ${data_root}/hangyan/raw/pv_all.csv
-  weather_label_path: ${data_root}/hangyan/raw/weather_labels_auto.csv
-  weather_source_path: ${data_root}/hangyan/raw/weather_full.csv
-  weather_extended_path: ${data_root}/hangyan/raw/weather_full.csv
-  dataset_path: ${data_root}/hangyan/features/hangyan_day_ahead_24h_dataset.csv
+  pv_path: ${data_root}/hangyan/source/pv_linear.csv
+  weather_label_path: ${data_root}/hangyan/source/weather_labels.csv
+  weather_source_path: ${data_root}/hangyan/source/weather_obs.csv
+  weather_nwp_path: ${data_root}/hangyan/source/weather_nwp.csv
+  weather_extended_path: ${data_root}/hangyan/source/weather_obs.csv
+  source_dir: ${data_root}/hangyan/source
+  cloud_dir: ${data_root}/hangyan/cloud
+  dataset_dir: ${data_root}/hangyan/dataset
+  dataset_path: ${data_root}/hangyan/dataset/day_ahead.csv
   feature_manifest_path: ${output_root}/dataset_build/hangyan/day_ahead/manifest.json
 
 site:
@@ -29,6 +35,7 @@ time:
   end: '2026-05-10'
   pv_frequency: 1min
   pv_timestamp_format: null
+  forecast_frequency: 15min
   issue_hours_local: [8, 20]
   horizon_minutes: [15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270,
     285, 300, 315, 330, 345, 360, 375, 390, 405, 420, 435, 450, 465, 480, 495, 510, 525, 540, 555, 570,
@@ -44,6 +51,9 @@ split:
                  '2026-04-30', '2026-05-01', '2026-05-02', '2026-05-03', '2026-05-04',
                  '2026-05-05', '2026-05-06', '2026-05-07', '2026-05-08', '2026-05-09',
                  '2026-05-10']
+  validation_strategy:
+    type: last_n_days
+    n_days: 20
 
 clear_sky:
   model: ineichen

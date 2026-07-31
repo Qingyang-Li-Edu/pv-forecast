@@ -1,0 +1,2 @@
+2026-07-30 01:48:07,835 WARNING:solar_power_forecast.pipeline.forecast_pipeline:Hangyan medium-term coverage is incomplete; training continues with audit: 5/21 complete days, 210/420 complete curves
+2026-07-30 01:48:15,537 INFO:solar_power_forecast.inference.model_manifest:Saved model manifest file=model_manifest.json

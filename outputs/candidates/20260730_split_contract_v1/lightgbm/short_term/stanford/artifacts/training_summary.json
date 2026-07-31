@@ -1,0 +1,16 @@
+{
+  "train_rows": 528930,
+  "validation_rows": 11520,
+  "phase_2": "train_plus_validation_refit",
+  "best_iterations": {
+    "point": 166,
+    "p10": 231,
+    "p90": 864
+  },
+  "interval_calibration": {
+    "method": "lightgbm_quantile",
+    "lower_quantile": 0.1,
+    "upper_quantile": 0.9,
+    "fit_data": "train_and_validation_only"
+  }
+}

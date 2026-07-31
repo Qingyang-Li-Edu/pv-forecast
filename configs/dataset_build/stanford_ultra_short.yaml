@@ -3,38 +3,41 @@
 #   solar-forecast build-dataset configs/dataset_build/stanford_ultra_short.yaml --scale ultra_short
 project:
   name: stanford_ultra_short
+  scale: ultra_short
   timezone: America/Los_Angeles
   random_seed: 42
 
 paths:
-  pv_path: ${data_root}/stanford/raw/pv_all.csv
-  weather_label_path: ${data_root}/stanford/raw/weather_labels_auto.csv
-  weather_source_path: ${data_root}/stanford/raw/weather_full.csv
-  image_feature_path: ${data_root}/stanford/processed/image_features_physical_sun_flow.csv
-  raw_dir: ${data_root}/stanford/raw
-  processed_dir: ${data_root}/stanford/processed
-  feature_dir: ${data_root}/stanford/features
-  dataset_path: ${data_root}/stanford/features/stanford_common_window_ultra_short_dataset.csv
+  pv_path: ${data_root}/stanford/source/pv.csv
+  weather_label_path: ${data_root}/stanford/source/weather_labels.csv
+  weather_source_path: ${data_root}/stanford/source/weather_obs.csv
+  image_feature_path: ${data_root}/stanford/cloud/features.csv
+  image_index_path: ${data_root}/stanford/cloud/index.csv
+  source_dir: ${data_root}/stanford/source
+  cloud_dir: ${data_root}/stanford/cloud
+  dataset_dir: ${data_root}/stanford/dataset
+  dataset_path: ${data_root}/stanford/dataset/ultra_short.csv
   split_path: ${output_root}/dataset_build/stanford/ultra_short/split.json
   feature_manifest_path: ${output_root}/dataset_build/stanford/ultra_short/manifest.json
 
 data:
-  start_date: '2018-01-01'
-  end_date: '2019-10-25'
+  start_date: '2017-03-09'
+  end_date: '2019-10-27'
 
 site:
   latitude: 37.4275
   longitude: -122.1697
-  altitude_m: 20
+  altitude_m: 23
   capacity_kw: 30.1
 
 time:
-  start: '2017-01-01'
-  end: '2019-12-31'
+  start: '2017-03-09'
+  end: '2019-10-27'
   pv_frequency: 1min
   pv_timestamp_format: null
+  forecast_frequency: 15min
   issue_frequency_minutes: 15
-  issue_hours_local: null
+  issue_hours_local: []
   horizon_minutes: [15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240]
 
 split:
@@ -56,7 +59,8 @@ clear_sky:
 
 image:
   enabled: true
-  source_dir: ${data_root}/stanford/image_data
+  source_dir: ${raw_data_root}/stanford/images
+  sample_frequency: 1min
   merge_tolerance_minutes: 2
   base_columns: [sun_region_cloud_ratio_physical, cloud_coverage_proxy, cloud_thickness_proxy]
   dynamic:
@@ -74,8 +78,8 @@ image:
   workers: 4
 
 weather_fetch:
-  start_date: '2017-01-01'
-  end_date: '2019-12-31'
+  start_date: '2017-03-09'
+  end_date: '2019-10-27'
   hourly_vars: [shortwave_radiation, direct_radiation, diffuse_radiation, direct_normal_irradiance,
     temperature_2m, relative_humidity_2m, wind_speed_10m, wind_direction_10m, cloud_cover,
     cloud_cover_low, cloud_cover_mid, cloud_cover_high, precipitation]

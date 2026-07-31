@@ -6,18 +6,20 @@
 # camera installed yet, or building/testing without real image data).
 project:
   name: hangyan_single_point
+  scale: single_point
   timezone: Asia/Shanghai
   random_seed: 42
 
 paths:
-  pv_path: ${data_root}/hangyan/raw/pv_all.csv
-  weather_label_path: ${data_root}/hangyan/raw/weather_labels_auto.csv
-  weather_source_path: ${data_root}/hangyan/raw/weather_full.csv
-  image_feature_path: ${data_root}/hangyan/processed/image_features_physical_sun_flow.csv
-  raw_dir: ${data_root}/hangyan/raw
-  processed_dir: ${data_root}/hangyan/processed
-  feature_dir: ${data_root}/hangyan/features
-  dataset_path: ${data_root}/hangyan/features/hangyan_common_window_single_point_dataset.csv
+  pv_path: ${data_root}/hangyan/source/pv_linear.csv
+  weather_label_path: ${data_root}/hangyan/source/weather_labels.csv
+  weather_source_path: ${data_root}/hangyan/source/weather_obs.csv
+  image_feature_path: ${data_root}/hangyan/cloud/features.csv
+  image_index_path: ${data_root}/hangyan/cloud/index.csv
+  source_dir: ${data_root}/hangyan/source
+  cloud_dir: ${data_root}/hangyan/cloud
+  dataset_dir: ${data_root}/hangyan/dataset
+  dataset_path: ${data_root}/hangyan/dataset/single_point.csv
   split_path: ${output_root}/dataset_build/hangyan/single_point/split.json
   feature_manifest_path: ${output_root}/dataset_build/hangyan/single_point/manifest.json
 
@@ -31,7 +33,10 @@ time:
   start: '2026-02-20'
   end: '2026-05-10'
   pv_frequency: 1min
+  pv_timestamp_format: null
+  forecast_frequency: 1min
   issue_frequency_minutes: 1
+  issue_hours_local: []
   horizon_minutes: [1, 2, 5, 15]
 
 split:
@@ -53,10 +58,9 @@ clear_sky:
   pred_csi_clip_max: 1.25
 
 image:
-  # Point source_dir anywhere, including an external disk, e.g.
-  # Point SOLAR_DATA_ROOT at the external data root when images are not local.
   enabled: true
-  source_dir: ${data_root}/hangyan/image_data
+  source_dir: ${raw_data_root}/hangyan/images
+  sample_frequency: 1min
   merge_tolerance_minutes: 2
   base_columns: [sun_region_cloud_ratio_physical, cloud_coverage_proxy, cloud_thickness_proxy]
   dynamic:

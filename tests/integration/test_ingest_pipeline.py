@@ -20,7 +20,7 @@ def _write_ingest_config(path: Path, raw_root: Path) -> None:
                 "type": "algo_log_archives",
                 "path": "hangyan/pv",
                 "field": "NB_2",
-                "resample_freq": "1min",
+                "snap_freq": "1min",
             },
         },
         "site": {
@@ -31,10 +31,9 @@ def _write_ingest_config(path: Path, raw_root: Path) -> None:
         },
         "clear_sky": {"model": "ineichen", "csi_clip_max": 1.5},
         "output": {
-            "pv": "hangyan/raw/pv_all.csv",
-            "weather": "hangyan/raw/weather_full.csv",
-            "weather_labels": "hangyan/raw/weather_labels_auto.csv",
-            "image_features": "hangyan/processed/image_features.csv",
+            "pv": "hangyan/source/pv.csv",
+            "weather": "hangyan/source/weather_obs.csv",
+            "weather_labels": "hangyan/source/weather_labels.csv",
             "summary_dir": "outputs",
         },
     }
@@ -61,7 +60,7 @@ def test_ingest_cli_builds_pv_master_and_merges_new_dates(
     first = runner.invoke(cli.app, ["ingest", str(config_path), "--batch", str(first_batch)])
     assert first.exit_code == 0, first.output
 
-    master_path = data_root / "hangyan" / "raw" / "pv_all.csv"
+    master_path = data_root / "hangyan" / "source" / "pv.csv"
     first_frame = pd.read_csv(master_path)
     assert list(first_frame.columns) == ["timestamp", "pv_power_kw"]
     assert first_frame["pv_power_kw"].tolist() == [12.5, 13.5]

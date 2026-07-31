@@ -6,7 +6,7 @@ site_name: hangyan
 scale_name: ultra_short
 
 data:
-  path: ${data_root}/hangyan/features/hangyan_common_window_ultra_short_dataset.csv
+  path: ${data_root}/hangyan/dataset/ultra_short.csv
 
 scale:
   name: ultra_short
@@ -105,9 +105,9 @@ model:
   - weather_cloud_cover_high_lag_2h
   - weather_temperature_2m_lag_0h
   - weather_relative_humidity_2m_lag_0h
-  - weather_soft_0
-  - weather_soft_1
-  - weather_soft_2
+  - weather_prev_day_soft_0
+  - weather_prev_day_soft_1
+  - weather_prev_day_soft_2
   - p_clear_target
   - target_solar_elevation
   - horizon_min

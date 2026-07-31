@@ -32,6 +32,7 @@ DEFAULT_SKIP_PATTERNS: tuple[str, ...] = (
     "month_sin",
     "month_cos",
     "weather_soft_*",
+    "weather_prev_day_soft_*",
     "is_warmup_period",
     "is_generation_time",
     "horizon_min",
@@ -127,8 +128,8 @@ class FeatureScaler:
     def save(self, path: Path | str) -> Path:
         """Save as joblib. Output format is ``dict[str, StandardScaler]``.
 
-        This is the same format that ``lightgbm_forecaster.py`` and
-        ``online_inference_service.py`` already use, so existing code can
+        This is the same format that ``lightgbm_training.py`` and
+        ``online_inference.py`` already use, so existing code can
         ``joblib.load()`` without changes.
         """
         path = Path(path)

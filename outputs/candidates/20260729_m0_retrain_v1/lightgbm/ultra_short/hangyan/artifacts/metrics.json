@@ -1,0 +1,493 @@
+{
+  "rejections": {
+    "input_rows": 22279,
+    "accepted_rows": 22279,
+    "rejected_rows": 0,
+    "by_reason": {}
+  },
+  "raw_generation_time": {
+    "n_rows": 11798,
+    "rmse_kw": 13.217038139255436,
+    "accuracy_pct": 87.98451078249506,
+    "interval_nominal_coverage": 0.8,
+    "interval_coverage": 0.5966265468723513,
+    "mean_interval_width_kw": 21.003451075521834
+  },
+  "east_china_rule": {
+    "rule": "east_china/v1",
+    "status": "applicable",
+    "selection": "target_time_16_prediction_mean",
+    "summary": {
+      "n_rows": 594,
+      "rmse_kw": 12.35117082773929,
+      "accuracy_pct": 88.77166288387338,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.6212121212121212,
+      "mean_interval_width_kw": 21.71665558647437,
+      "n_target_times": 1153
+    },
+    "coverage": {
+      "expected_predictions_per_target": 16,
+      "complete_target_times": 1153,
+      "incomplete_target_times": 373
+    },
+    "daily": [
+      {
+        "date": "2026-04-20",
+        "n_rows": 8,
+        "rmse_kw": 18.59995993791169,
+        "accuracy_pct": 83.09094551098937,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.5,
+        "mean_interval_width_kw": 28.601618329946085
+      },
+      {
+        "date": "2026-04-22",
+        "n_rows": 50,
+        "rmse_kw": 8.524115095034492,
+        "accuracy_pct": 92.25080445905955,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.58,
+        "mean_interval_width_kw": 18.432015472045816
+      },
+      {
+        "date": "2026-04-23",
+        "n_rows": 18,
+        "rmse_kw": 6.446851002896018,
+        "accuracy_pct": 94.13922636100362,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.5555555555555556,
+        "mean_interval_width_kw": 13.568291239552149
+      },
+      {
+        "date": "2026-04-24",
+        "n_rows": 39,
+        "rmse_kw": 12.17331473695706,
+        "accuracy_pct": 88.93335023912995,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.6923076923076923,
+        "mean_interval_width_kw": 23.362326817708652
+      },
+      {
+        "date": "2026-04-25",
+        "n_rows": 51,
+        "rmse_kw": 7.375564050808861,
+        "accuracy_pct": 93.29494177199194,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.6666666666666666,
+        "mean_interval_width_kw": 16.254634721284337
+      },
+      {
+        "date": "2026-04-26",
+        "n_rows": 51,
+        "rmse_kw": 10.691479655907322,
+        "accuracy_pct": 90.28047304008425,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.7450980392156863,
+        "mean_interval_width_kw": 14.655117961882775
+      },
+      {
+        "date": "2026-04-27",
+        "n_rows": 51,
+        "rmse_kw": 13.263816218242452,
+        "accuracy_pct": 87.94198525614323,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.7450980392156863,
+        "mean_interval_width_kw": 26.162466395813556
+      },
+      {
+        "date": "2026-04-28",
+        "n_rows": 39,
+        "rmse_kw": 8.793214405697643,
+        "accuracy_pct": 92.00616872209305,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.6410256410256411,
+        "mean_interval_width_kw": 27.906838053257005
+      },
+      {
+        "date": "2026-04-29",
+        "n_rows": 51,
+        "rmse_kw": 6.015186797966112,
+        "accuracy_pct": 94.53164836548535,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.7058823529411765,
+        "mean_interval_width_kw": 19.503795490107628
+      },
+      {
+        "date": "2026-04-30",
+        "n_rows": 39,
+        "rmse_kw": 19.667884182953028,
+        "accuracy_pct": 82.12010528822452,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.38461538461538464,
+        "mean_interval_width_kw": 27.87714222337362
+      },
+      {
+        "date": "2026-05-06",
+        "n_rows": 23,
+        "rmse_kw": 9.238869182084045,
+        "accuracy_pct": 91.60102801628723,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.43478260869565216,
+        "mean_interval_width_kw": 16.50285524026966
+      },
+      {
+        "date": "2026-05-07",
+        "n_rows": 52,
+        "rmse_kw": 19.87057014587397,
+        "accuracy_pct": 81.93584532193276,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.34615384615384615,
+        "mean_interval_width_kw": 28.8491428903803
+      },
+      {
+        "date": "2026-05-08",
+        "n_rows": 52,
+        "rmse_kw": 7.334063754384771,
+        "accuracy_pct": 93.33266931419566,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.8653846153846154,
+        "mean_interval_width_kw": 20.594670551859227
+      },
+      {
+        "date": "2026-05-09",
+        "n_rows": 48,
+        "rmse_kw": 12.481388851392422,
+        "accuracy_pct": 88.65328286237053,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.5833333333333334,
+        "mean_interval_width_kw": 20.825794818563548
+      },
+      {
+        "date": "2026-05-10",
+        "n_rows": 22,
+        "rmse_kw": 18.333244736931622,
+        "accuracy_pct": 83.3334138755167,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.5454545454545454,
+        "mean_interval_width_kw": 25.576618877069738
+      }
+    ]
+  },
+  "latest_available": {
+    "selection": "latest_available",
+    "summary": {
+      "n_rows": 807,
+      "rmse_kw": 10.567250198252578,
+      "accuracy_pct": 90.39340891067947,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.6753407682775713,
+      "mean_interval_width_kw": 18.182485969230086
+    },
+    "daily": [
+      {
+        "date": "2026-04-20",
+        "n_rows": 50,
+        "rmse_kw": 13.142095808563157,
+        "accuracy_pct": 88.05264017403348,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.7,
+        "mean_interval_width_kw": 28.434123750330908
+      },
+      {
+        "date": "2026-04-21",
+        "n_rows": 49,
+        "rmse_kw": 4.9701280031862805,
+        "accuracy_pct": 95.4817018152852,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.8367346938775511,
+        "mean_interval_width_kw": 14.450440245360829
+      },
+      {
+        "date": "2026-04-22",
+        "n_rows": 50,
+        "rmse_kw": 5.7291239693064915,
+        "accuracy_pct": 94.79170548244863,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.76,
+        "mean_interval_width_kw": 14.744002583708173
+      },
+      {
+        "date": "2026-04-23",
+        "n_rows": 50,
+        "rmse_kw": 8.183060149208742,
+        "accuracy_pct": 92.56085440981023,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.66,
+        "mean_interval_width_kw": 16.04967076620166
+      },
+      {
+        "date": "2026-04-24",
+        "n_rows": 51,
+        "rmse_kw": 10.011450363924158,
+        "accuracy_pct": 90.89868148734168,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.5882352941176471,
+        "mean_interval_width_kw": 15.95986686562921
+      },
+      {
+        "date": "2026-04-25",
+        "n_rows": 51,
+        "rmse_kw": 9.065729796769881,
+        "accuracy_pct": 91.75842745748193,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.7254901960784313,
+        "mean_interval_width_kw": 14.73217633204527
+      },
+      {
+        "date": "2026-04-26",
+        "n_rows": 51,
+        "rmse_kw": 12.240961628465529,
+        "accuracy_pct": 88.87185306503133,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.5882352941176471,
+        "mean_interval_width_kw": 12.543577806063727
+      },
+      {
+        "date": "2026-04-27",
+        "n_rows": 51,
+        "rmse_kw": 13.03895691962936,
+        "accuracy_pct": 88.14640280033694,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.7058823529411765,
+        "mean_interval_width_kw": 23.439067607538952
+      },
+      {
+        "date": "2026-04-28",
+        "n_rows": 51,
+        "rmse_kw": 7.784847777390921,
+        "accuracy_pct": 92.92286565691734,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.6078431372549019,
+        "mean_interval_width_kw": 20.391810844749866
+      },
+      {
+        "date": "2026-04-29",
+        "n_rows": 51,
+        "rmse_kw": 5.847596408975776,
+        "accuracy_pct": 94.68400326456748,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.7058823529411765,
+        "mean_interval_width_kw": 17.50990968015514
+      },
+      {
+        "date": "2026-04-30",
+        "n_rows": 51,
+        "rmse_kw": 16.747867117067113,
+        "accuracy_pct": 84.77466625721172,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.5294117647058824,
+        "mean_interval_width_kw": 20.670212095317623
+      },
+      {
+        "date": "2026-05-01",
+        "n_rows": 0,
+        "rmse_kw": null,
+        "accuracy_pct": null,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": null,
+        "mean_interval_width_kw": null
+      },
+      {
+        "date": "2026-05-05",
+        "n_rows": 5,
+        "rmse_kw": 0.8609844466128529,
+        "accuracy_pct": 99.2172868667156,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.8,
+        "mean_interval_width_kw": 1.5741139738780539
+      },
+      {
+        "date": "2026-05-06",
+        "n_rows": 38,
+        "rmse_kw": 6.72187768822246,
+        "accuracy_pct": 93.88920210161594,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.5,
+        "mean_interval_width_kw": 12.602397967449354
+      },
+      {
+        "date": "2026-05-07",
+        "n_rows": 52,
+        "rmse_kw": 9.929820462179762,
+        "accuracy_pct": 90.97289048892749,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.7692307692307693,
+        "mean_interval_width_kw": 24.669589932467243
+      },
+      {
+        "date": "2026-05-08",
+        "n_rows": 52,
+        "rmse_kw": 6.485044980972219,
+        "accuracy_pct": 94.10450456275252,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.8846153846153846,
+        "mean_interval_width_kw": 18.270398713060604
+      },
+      {
+        "date": "2026-05-09",
+        "n_rows": 52,
+        "rmse_kw": 10.265225506180704,
+        "accuracy_pct": 90.667976812563,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.6153846153846154,
+        "mean_interval_width_kw": 16.331156098689586
+      },
+      {
+        "date": "2026-05-10",
+        "n_rows": 52,
+        "rmse_kw": 17.546476836377828,
+        "accuracy_pct": 84.0486574214747,
+        "interval_nominal_coverage": 0.8,
+        "interval_coverage": 0.5769230769230769,
+        "mean_interval_width_kw": 20.141650922994227
+      }
+    ]
+  },
+  "horizon_curve": [
+    {
+      "horizon_min": 15,
+      "n_rows": 751,
+      "rmse_kw": 10.74756712612266,
+      "accuracy_pct": 90.22948443079758,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.6697736351531292,
+      "mean_interval_width_kw": 18.152352770253987
+    },
+    {
+      "horizon_min": 30,
+      "n_rows": 751,
+      "rmse_kw": 11.082554839379998,
+      "accuracy_pct": 89.92495014601818,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.6511318242343542,
+      "mean_interval_width_kw": 18.248329991662548
+    },
+    {
+      "horizon_min": 45,
+      "n_rows": 752,
+      "rmse_kw": 11.335281017974818,
+      "accuracy_pct": 89.69519907456835,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.636968085106383,
+      "mean_interval_width_kw": 18.560035489834597
+    },
+    {
+      "horizon_min": 60,
+      "n_rows": 753,
+      "rmse_kw": 11.835152552387374,
+      "accuracy_pct": 89.24077040692056,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.6148738379814077,
+      "mean_interval_width_kw": 18.87684550263336
+    },
+    {
+      "horizon_min": 75,
+      "n_rows": 749,
+      "rmse_kw": 11.916436263595184,
+      "accuracy_pct": 89.16687612400438,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.5874499332443258,
+      "mean_interval_width_kw": 19.415769163201016
+    },
+    {
+      "horizon_min": 90,
+      "n_rows": 742,
+      "rmse_kw": 12.633682965550951,
+      "accuracy_pct": 88.51483366768096,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.5876010781671159,
+      "mean_interval_width_kw": 19.962585696819207
+    },
+    {
+      "horizon_min": 105,
+      "n_rows": 736,
+      "rmse_kw": 13.01434950538676,
+      "accuracy_pct": 88.16877317692114,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.5869565217391305,
+      "mean_interval_width_kw": 20.446504102760947
+    },
+    {
+      "horizon_min": 120,
+      "n_rows": 731,
+      "rmse_kw": 13.417915911707595,
+      "accuracy_pct": 87.80189462572037,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.585499316005472,
+      "mean_interval_width_kw": 20.994222593938836
+    },
+    {
+      "horizon_min": 135,
+      "n_rows": 731,
+      "rmse_kw": 13.787994174051395,
+      "accuracy_pct": 87.46545984177145,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.5882352941176471,
+      "mean_interval_width_kw": 21.333350374435653
+    },
+    {
+      "horizon_min": 150,
+      "n_rows": 731,
+      "rmse_kw": 13.964122522850305,
+      "accuracy_pct": 87.30534316104517,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.5786593707250342,
+      "mean_interval_width_kw": 21.53982497422237
+    },
+    {
+      "horizon_min": 165,
+      "n_rows": 730,
+      "rmse_kw": 14.062652422669618,
+      "accuracy_pct": 87.21577052484581,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.5767123287671233,
+      "mean_interval_width_kw": 22.161689628107787
+    },
+    {
+      "horizon_min": 180,
+      "n_rows": 729,
+      "rmse_kw": 14.26632976145195,
+      "accuracy_pct": 87.03060930777096,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.5857338820301783,
+      "mean_interval_width_kw": 22.553552693315456
+    },
+    {
+      "horizon_min": 195,
+      "n_rows": 729,
+      "rmse_kw": 14.456527434488748,
+      "accuracy_pct": 86.85770233228295,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.5775034293552812,
+      "mean_interval_width_kw": 22.93405147377221
+    },
+    {
+      "horizon_min": 210,
+      "n_rows": 728,
+      "rmse_kw": 14.763930510868622,
+      "accuracy_pct": 86.57824499011943,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.5673076923076923,
+      "mean_interval_width_kw": 23.374309700669308
+    },
+    {
+      "horizon_min": 225,
+      "n_rows": 728,
+      "rmse_kw": 14.808284761703485,
+      "accuracy_pct": 86.53792294390593,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.5659340659340659,
+      "mean_interval_width_kw": 23.77628243133474
+    },
+    {
+      "horizon_min": 240,
+      "n_rows": 727,
+      "rmse_kw": 14.550771641811833,
+      "accuracy_pct": 86.77202578017106,
+      "interval_nominal_coverage": 0.8,
+      "interval_coverage": 0.5804676753782668,
+      "mean_interval_width_kw": 24.120934165882346
+    }
+  ]
+}

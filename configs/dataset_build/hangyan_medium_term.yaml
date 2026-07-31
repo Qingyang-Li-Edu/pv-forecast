@@ -1,17 +1,23 @@
 # Build config for hangyan_medium_term. Run with:
 #   solar-forecast fetch-weather configs/dataset_build/hangyan_medium_term.yaml
-#   solar-forecast build-dataset configs/dataset_build/hangyan_medium_term.yaml --scale day_ahead
+#   solar-forecast fetch-nwp configs/dataset_build/hangyan_medium_term.yaml
+#   solar-forecast build-dataset configs/dataset_build/hangyan_medium_term.yaml
 project:
   name: hangyan_medium_term
+  scale: medium_term
   timezone: Asia/Shanghai
   random_seed: 42
 
 paths:
-  pv_path: ${data_root}/hangyan/raw/pv_all.csv
-  weather_label_path: ${data_root}/hangyan/raw/weather_labels_auto.csv
-  weather_source_path: ${data_root}/hangyan/raw/weather_full.csv
-  weather_extended_path: ${data_root}/hangyan/raw/weather_full.csv
-  dataset_path: ${data_root}/hangyan/features/hangyan_medium_term_dataset.csv
+  pv_path: ${data_root}/hangyan/source/pv_linear.csv
+  weather_label_path: ${data_root}/hangyan/source/weather_labels.csv
+  weather_source_path: ${data_root}/hangyan/source/weather_obs.csv
+  weather_nwp_path: ${data_root}/hangyan/source/weather_nwp.csv
+  weather_extended_path: ${data_root}/hangyan/source/weather_obs.csv
+  source_dir: ${data_root}/hangyan/source
+  cloud_dir: ${data_root}/hangyan/cloud
+  dataset_dir: ${data_root}/hangyan/dataset
+  dataset_path: ${data_root}/hangyan/dataset/medium_term.csv
   feature_manifest_path: ${output_root}/dataset_build/hangyan/medium_term/manifest.json
 
 site:
@@ -25,6 +31,7 @@ time:
   end: '2026-05-10'
   pv_frequency: 1min
   pv_timestamp_format: null
+  forecast_frequency: 15min
   issue_hours_local: [8, 20]
   horizon_minutes: [15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270,
     285, 300, 315, 330, 345, 360, 375, 390, 405, 420, 435, 450, 465, 480, 495, 510, 525, 540,
@@ -79,15 +86,22 @@ time:
     13515, 13530, 13545, 13560, 13575, 13590, 13605, 13620, 13635, 13650, 13665, 13680, 13695, 13710, 13725, 13740, 13755, 13770,
     13785, 13800, 13815, 13830, 13845, 13860, 13875, 13890, 13905, 13920, 13935, 13950, 13965, 13980, 13995, 14010, 14025, 14040,
     14055, 14070, 14085, 14100, 14115, 14130, 14145, 14160, 14175, 14190, 14205, 14220, 14235, 14250, 14265, 14280, 14295, 14310,
-    14325, 14340, 14355, 14370, 14385, 14400]
+    14325, 14340, 14355, 14370, 14385, 14400,
+    14415, 14430, 14445, 14460, 14475, 14490, 14505, 14520, 14535, 14550, 14565, 14580, 14595, 14610, 14625, 14640,
+    14655, 14670, 14685, 14700, 14715, 14730, 14745, 14760, 14775, 14790, 14805, 14820, 14835, 14850, 14865, 14880,
+    14895, 14910, 14925, 14940, 14955, 14970, 14985, 15000, 15015, 15030, 15045, 15060, 15075, 15090, 15105, 15120,
+    15135, 15150, 15165, 15180, 15195, 15210, 15225, 15240, 15255, 15270, 15285, 15300, 15315, 15330, 15345, 15360]
 
 split:
   test_dates:
-    contiguous: [                 '2026-04-20', '2026-04-21', '2026-04-22', '2026-04-23', '2026-04-24',
+    contiguous: ['2026-04-20', '2026-04-21', '2026-04-22', '2026-04-23', '2026-04-24',
                  '2026-04-25', '2026-04-26', '2026-04-27', '2026-04-28', '2026-04-29',
                  '2026-04-30', '2026-05-01', '2026-05-02', '2026-05-03', '2026-05-04',
                  '2026-05-05', '2026-05-06', '2026-05-07', '2026-05-08', '2026-05-09',
                  '2026-05-10']
+  validation_strategy:
+    type: last_n_days
+    n_days: 20
 
 clear_sky:
   model: ineichen
