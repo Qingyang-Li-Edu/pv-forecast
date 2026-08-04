@@ -1,0 +1,977 @@
+{
+  "n_rows": 5540072,
+  "split_counts": {
+    "train": 5295988,
+    "test": 120960,
+    "validation": 115200,
+    "excluded_post_test": 7924
+  },
+  "freq": "1min",
+  "horizons": [
+    1,
+    2,
+    5,
+    15
+  ],
+  "issue_hours": [],
+  "columns": [
+    "timestamp",
+    "pv_power_kw",
+    "pv_power_kw_observed",
+    "pv_is_interpolated",
+    "pv_interpolation_gap_minutes",
+    "date",
+    "weather_class",
+    "issue_split",
+    "solar_zenith",
+    "solar_azimuth",
+    "solar_elevation",
+    "ghi_clear_sky",
+    "p_clear_kw",
+    "csi",
+    "is_csi_outlier",
+    "csi_lag_1",
+    "csi_lag_2",
+    "csi_lag_3",
+    "csi_lag_5",
+    "csi_lag_10",
+    "csi_lag_15",
+    "csi_lag_30",
+    "csi_lag_60",
+    "csi_lag_120",
+    "csi_lag_240",
+    "csi_delta_1",
+    "csi_delta_5",
+    "csi_delta_15",
+    "csi_delta_30",
+    "csi_delta_60",
+    "csi_delta2_1",
+    "csi_rollmean_5",
+    "csi_rollmean_15",
+    "csi_rollmean_30",
+    "csi_rollmean_60",
+    "csi_rollstd_15",
+    "csi_roll_std_15",
+    "csi_rollstd_30",
+    "csi_roll_std_30",
+    "csi_rollstd_60",
+    "csi_roll_std_60",
+    "csi_d1_rollmean_5",
+    "csi_d1_rollstd_5",
+    "csi_d1_rollmean_15",
+    "csi_d1_rollstd_15",
+    "csi_d1_rollmean_30",
+    "csi_d1_rollstd_30",
+    "csi_d2_rollmean_15",
+    "csi_d2_rollstd_15",
+    "is_warmup_period",
+    "ramp_count_15",
+    "ramp_count_60",
+    "R_cs_daily",
+    "VI_60min",
+    "weather_prev_day_soft_0",
+    "weather_prev_day_soft_1",
+    "weather_prev_day_soft_2",
+    "csi_issue",
+    "issue_time",
+    "issue_date",
+    "horizon_step",
+    "horizon_min",
+    "target_time",
+    "target_date",
+    "target",
+    "is_interpolated_target",
+    "csi_target",
+    "p_clear_target",
+    "target_solar_elevation",
+    "issue_power",
+    "is_interpolated_issue",
+    "hour_sin",
+    "hour_cos",
+    "month_sin",
+    "month_cos",
+    "is_generation_time",
+    "split",
+    "weather_shortwave_radiation_lag_0h",
+    "weather_direct_normal_irradiance_lag_0h",
+    "weather_diffuse_radiation_lag_0h",
+    "weather_cloud_cover_lag_0h",
+    "weather_cloud_cover_low_lag_0h",
+    "weather_cloud_cover_mid_lag_0h",
+    "weather_cloud_cover_high_lag_0h",
+    "weather_temperature_2m_lag_0h",
+    "weather_relative_humidity_2m_lag_0h",
+    "weather_shortwave_radiation_lag_1h",
+    "weather_direct_normal_irradiance_lag_1h",
+    "weather_diffuse_radiation_lag_1h",
+    "weather_shortwave_radiation_lag_2h",
+    "weather_direct_normal_irradiance_lag_2h",
+    "weather_diffuse_radiation_lag_2h",
+    "weather_cloud_cover_lag_2h",
+    "weather_cloud_cover_low_lag_2h",
+    "weather_cloud_cover_mid_lag_2h",
+    "weather_cloud_cover_high_lag_2h",
+    "weather_shortwave_radiation_lag_3h",
+    "weather_direct_normal_irradiance_lag_3h",
+    "weather_diffuse_radiation_lag_3h",
+    "sun_region_cloud_ratio_physical",
+    "cloud_coverage_proxy",
+    "cloud_thickness_proxy",
+    "sun_region_valid",
+    "cloud_flow_dx_mean",
+    "cloud_flow_dy_mean",
+    "cloud_flow_speed_mean",
+    "cloud_flow_toward_sun",
+    "cloud_flow_valid",
+    "sun_region_cloud_ratio_physical_diff_5m",
+    "sun_region_cloud_ratio_physical_diff_15m",
+    "cloud_coverage_proxy_diff_5m",
+    "cloud_coverage_proxy_diff_15m",
+    "cloud_thickness_proxy_diff_5m",
+    "cloud_thickness_proxy_diff_15m",
+    "sun_region_cloud_ratio_physical_slope_15m",
+    "cloud_coverage_proxy_slope_15m",
+    "cloud_thickness_proxy_slope_15m",
+    "sun_region_cloud_ratio_physical_missing",
+    "cloud_coverage_proxy_missing",
+    "cloud_thickness_proxy_missing",
+    "sun_region_valid_missing",
+    "cloud_flow_dx_mean_missing",
+    "cloud_flow_dy_mean_missing",
+    "cloud_flow_speed_mean_missing",
+    "cloud_flow_toward_sun_missing",
+    "cloud_flow_valid_missing",
+    "sun_region_cloud_ratio_physical_diff_5m_missing",
+    "sun_region_cloud_ratio_physical_diff_15m_missing",
+    "cloud_coverage_proxy_diff_5m_missing",
+    "cloud_coverage_proxy_diff_15m_missing",
+    "cloud_thickness_proxy_diff_5m_missing",
+    "cloud_thickness_proxy_diff_15m_missing",
+    "sun_region_cloud_ratio_physical_slope_15m_missing",
+    "cloud_coverage_proxy_slope_15m_missing",
+    "cloud_thickness_proxy_slope_15m_missing"
+  ],
+  "time_range": {
+    "issue_start": "2017-03-09 04:00:00",
+    "issue_end": "2019-10-27 08:59:00",
+    "target_start": "2017-03-09 04:01:00",
+    "target_end": "2019-10-27 09:00:00"
+  },
+  "image_features_enabled": true,
+  "ramp_thresholds_by_season": {
+    "0": 0.024211432668481758,
+    "1": 0.028825665248177118,
+    "2": 0.009091043592573336,
+    "3": 0.01402846654669504
+  },
+  "weather_soft_gmm": {
+    "n_components": 3,
+    "fit_days": 920,
+    "centers": [
+      [
+        0.9656352042730859,
+        0.1334932176566976
+      ],
+      [
+        0.8044698318753591,
+        0.03705088210898833
+      ],
+      [
+        0.329588641537164,
+        0.09619278265207563
+      ]
+    ],
+    "centers_raw": [
+      {
+        "R_cs_daily": 0.9656352042730859,
+        "VI_60min": 0.1334932176566976
+      },
+      {
+        "R_cs_daily": 0.8044698318753591,
+        "VI_60min": 0.03705088210898833
+      },
+      {
+        "R_cs_daily": 0.329588641537164,
+        "VI_60min": 0.09619278265207563
+      }
+    ],
+    "component_order": [
+      0,
+      1,
+      2
+    ],
+    "coverage_valid_days": 962,
+    "coverage_excluded_days": [
+      "2019-10-27"
+    ]
+  },
+  "pv_imputation": {
+    "pv_path": "/Users/quinnlee/Desktop/Projects/天眼云/data/stanford/source/pv.csv",
+    "pv_sha256": "cf9569977216187d62f8fa6110115af173db47f27037b00adaf0dd3ef7d6bc24",
+    "metadata_path": null,
+    "metadata_sha256": null,
+    "status": "not_applied",
+    "target_contains_linear_interpolation": false,
+    "dataset_rows": 5540072,
+    "interpolated_target_rows": 0,
+    "interpolated_issue_rows": 0,
+    "score_disclosure": {
+      "formal_target_population": "observed_only",
+      "all_target_metrics_role": "coverage_diagnostic",
+      "target_flag_column": "is_interpolated_target"
+    },
+    "splits": {
+      "excluded_post_test": {
+        "rows": 7924,
+        "interpolated_target_rows": 0,
+        "interpolated_issue_rows": 0
+      },
+      "test": {
+        "rows": 120960,
+        "interpolated_target_rows": 0,
+        "interpolated_issue_rows": 0
+      },
+      "train": {
+        "rows": 5295988,
+        "interpolated_target_rows": 0,
+        "interpolated_issue_rows": 0
+      },
+      "validation": {
+        "rows": 115200,
+        "interpolated_target_rows": 0,
+        "interpolated_issue_rows": 0
+      }
+    }
+  },
+  "configured_test_dates": [
+    "2019-10-05",
+    "2019-10-06",
+    "2019-10-07",
+    "2019-10-08",
+    "2019-10-09",
+    "2019-10-10",
+    "2019-10-11",
+    "2019-10-12",
+    "2019-10-13",
+    "2019-10-14",
+    "2019-10-15",
+    "2019-10-16",
+    "2019-10-17",
+    "2019-10-18",
+    "2019-10-19",
+    "2019-10-20",
+    "2019-10-21",
+    "2019-10-22",
+    "2019-10-23",
+    "2019-10-24",
+    "2019-10-25"
+  ],
+  "actual_test_target_dates": [
+    "2019-10-05",
+    "2019-10-06",
+    "2019-10-07",
+    "2019-10-08",
+    "2019-10-09",
+    "2019-10-10",
+    "2019-10-11",
+    "2019-10-12",
+    "2019-10-13",
+    "2019-10-14",
+    "2019-10-15",
+    "2019-10-16",
+    "2019-10-17",
+    "2019-10-18",
+    "2019-10-19",
+    "2019-10-20",
+    "2019-10-21",
+    "2019-10-22",
+    "2019-10-23",
+    "2019-10-24",
+    "2019-10-25"
+  ],
+  "missing_test_target_dates": [],
+  "unexpected_test_target_dates": [],
+  "configured_test_date_count": 21,
+  "actual_test_target_date_count": 21,
+  "missing_report": {
+    "label": "ultra_short",
+    "total_rows": 5540072,
+    "columns": {
+      "timestamp": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "pv_power_kw": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "pv_power_kw_observed": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "pv_is_interpolated": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "pv_interpolation_gap_minutes": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "date": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_class": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "issue_split": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "solar_zenith": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "solar_azimuth": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "solar_elevation": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "ghi_clear_sky": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "p_clear_kw": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "is_csi_outlier": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "csi_lag_1": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_lag_2": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_lag_3": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_lag_5": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_lag_10": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_lag_15": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_lag_30": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_lag_60": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_lag_120": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_lag_240": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_delta_1": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_delta_5": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_delta_15": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_delta_30": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_delta_60": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_delta2_1": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_rollmean_5": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_rollmean_15": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_rollmean_30": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_rollmean_60": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_rollstd_15": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_roll_std_15": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_rollstd_30": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_roll_std_30": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_rollstd_60": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_roll_std_60": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_d1_rollmean_5": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_d1_rollstd_5": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_d1_rollmean_15": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_d1_rollstd_15": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_d1_rollmean_30": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_d1_rollstd_30": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_d2_rollmean_15": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "csi_d2_rollstd_15": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "is_warmup_period": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "ramp_count_15": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "ramp_count_60": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "R_cs_daily": {
+        "n_missing": 2141,
+        "pct": 0.04,
+        "strategy": "keep_nan"
+      },
+      "VI_60min": {
+        "n_missing": 2141,
+        "pct": 0.04,
+        "strategy": "keep_nan"
+      },
+      "weather_prev_day_soft_0": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_uniform"
+      },
+      "weather_prev_day_soft_1": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_uniform"
+      },
+      "weather_prev_day_soft_2": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_uniform"
+      },
+      "csi_issue": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "issue_time": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "issue_date": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "horizon_step": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "horizon_min": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "target_time": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "target_date": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "target": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "is_interpolated_target": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "csi_target": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "p_clear_target": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "target_solar_elevation": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "drop"
+      },
+      "issue_power": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "is_interpolated_issue": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "hour_sin": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "hour_cos": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "month_sin": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "month_cos": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "is_generation_time": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "split": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_shortwave_radiation_lag_0h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_direct_normal_irradiance_lag_0h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_diffuse_radiation_lag_0h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_cloud_cover_lag_0h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_cloud_cover_low_lag_0h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_cloud_cover_mid_lag_0h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_cloud_cover_high_lag_0h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_temperature_2m_lag_0h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_relative_humidity_2m_lag_0h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_shortwave_radiation_lag_1h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_direct_normal_irradiance_lag_1h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_diffuse_radiation_lag_1h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_shortwave_radiation_lag_2h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_direct_normal_irradiance_lag_2h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_diffuse_radiation_lag_2h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_cloud_cover_lag_2h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_cloud_cover_low_lag_2h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_cloud_cover_mid_lag_2h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_cloud_cover_high_lag_2h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_shortwave_radiation_lag_3h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_direct_normal_irradiance_lag_3h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "weather_diffuse_radiation_lag_3h": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "keep_nan"
+      },
+      "sun_region_cloud_ratio_physical": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_coverage_proxy": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_thickness_proxy": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "sun_region_valid": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_flow_dx_mean": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_flow_dy_mean": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_flow_speed_mean": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_flow_toward_sun": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_flow_valid": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "sun_region_cloud_ratio_physical_diff_5m": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "sun_region_cloud_ratio_physical_diff_15m": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_coverage_proxy_diff_5m": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_coverage_proxy_diff_15m": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_thickness_proxy_diff_5m": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_thickness_proxy_diff_15m": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "sun_region_cloud_ratio_physical_slope_15m": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_coverage_proxy_slope_15m": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_thickness_proxy_slope_15m": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "sun_region_cloud_ratio_physical_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_coverage_proxy_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_thickness_proxy_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "sun_region_valid_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_flow_dx_mean_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_flow_dy_mean_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_flow_speed_mean_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_flow_toward_sun_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_flow_valid_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "sun_region_cloud_ratio_physical_diff_5m_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "sun_region_cloud_ratio_physical_diff_15m_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_coverage_proxy_diff_5m_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_coverage_proxy_diff_15m_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_thickness_proxy_diff_5m_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_thickness_proxy_diff_15m_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "sun_region_cloud_ratio_physical_slope_15m_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_coverage_proxy_slope_15m_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      },
+      "cloud_thickness_proxy_slope_15m_missing": {
+        "n_missing": 0,
+        "pct": 0.0,
+        "strategy": "fill_zero_with_indicator"
+      }
+    }
+  }
+}

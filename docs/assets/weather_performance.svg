@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 700" role="img" aria-labelledby="title desc">
+  <title id="title">Stanford 21 天共同测试集按天气分组的超短期多点表现</title>
+  <desc id="desc">Stanford 2019 年 10 月 5 日至 25 日共 21 天。晴天 6 天，多云 2 天，阴天 13 天；超短期多点 BAF 发电时段华东 lambda 分别为 92.35%、87.45% 和 97.89%。</desc>
+  <style>
+    text { font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 0; fill: #172033; }
+    .title { font-size: 27px; font-weight: 600; }
+    .label { font-size: 16px; font-weight: 600; }
+    .tick { font-size: 14px; fill: #526174; }
+    .value { font-size: 15px; font-weight: 600; }
+    .grid { stroke: #dbe3ec; stroke-width: 1; }
+  </style>
+  <rect width="1320" height="700" fill="#f8fafc"/>
+  <text x="64" y="48" class="title">天气条件与华东 λ：Stanford 超短期多点</text>
+  <text x="64" y="77" class="tick">共同测试集 2019-10-05 至 2019-10-25 · BAF · 发电时段</text>
+
+  <line x1="100" y1="110" x2="100" y2="520" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="100" y1="520" x2="1250" y2="520" stroke="#64748b" stroke-width="1.5"/>
+  <g>
+    <line x1="100" y1="110" x2="1250" y2="110" class="grid"/><text x="61" y="115" class="tick">100</text>
+    <line x1="100" y1="213" x2="1250" y2="213" class="grid"/><text x="70" y="218" class="tick">95</text>
+    <line x1="100" y1="315" x2="1250" y2="315" class="grid"/><text x="70" y="320" class="tick">90</text>
+    <line x1="100" y1="418" x2="1250" y2="418" class="grid"/><text x="70" y="423" class="tick">85</text>
+    <line x1="100" y1="520" x2="1250" y2="520" class="grid"/><text x="70" y="525" class="tick">80</text>
+  </g>
+  <text x="27" y="330" class="label" transform="rotate(-90 27 330)">华东 λ (%)</text>
+
+  <rect x="130" y="126" width="330" height="394" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+  <g fill="#1d4ed8" stroke="#ffffff" stroke-width="2">
+    <circle cx="245" cy="284" r="9"/>
+    <circle cx="345" cy="432" r="9"/>
+  </g>
+  <line x1="180" y1="367" x2="410" y2="367" stroke="#1d4ed8" stroke-width="4"/>
+  <text x="224" y="357" class="value">汇总 87.45</text>
+  <text x="235" y="560" class="label">cloudy · 多云</text>
+  <text x="244" y="586" class="tick">2 天 · 86 个点</text>
+  <text x="224" y="609" class="tick">逐日 84.29–91.51</text>
+
+  <rect x="495" y="126" width="330" height="394" rx="6" fill="#fffbeb" stroke="#fde68a"/>
+  <g fill="#ca8a04" stroke="#ffffff" stroke-width="2">
+    <circle cx="555" cy="318" r="8"/>
+    <circle cx="605" cy="182" r="8"/>
+    <circle cx="655" cy="175" r="8"/>
+    <circle cx="705" cy="173" r="8"/>
+    <circle cx="755" cy="330" r="8"/>
+    <circle cx="795" cy="317" r="8"/>
+  </g>
+  <line x1="545" y1="267" x2="775" y2="267" stroke="#ca8a04" stroke-width="4"/>
+  <text x="589" y="257" class="value">汇总 92.35</text>
+  <text x="602" y="560" class="label">sunny · 晴</text>
+  <text x="608" y="586" class="tick">6 天 · 262 个点</text>
+  <text x="589" y="609" class="tick">逐日 89.25–96.91</text>
+
+  <rect x="860" y="126" width="360" height="394" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <g fill="#475569" stroke="#ffffff" stroke-width="2">
+    <circle cx="900" cy="144" r="7"/><circle cx="925" cy="156" r="7"/>
+    <circle cx="950" cy="143" r="7"/><circle cx="975" cy="171" r="7"/>
+    <circle cx="1000" cy="145" r="7"/><circle cx="1025" cy="185" r="7"/>
+    <circle cx="1050" cy="150" r="7"/><circle cx="1075" cy="149" r="7"/>
+    <circle cx="1100" cy="149" r="7"/><circle cx="1125" cy="145" r="7"/>
+    <circle cx="1150" cy="146" r="7"/><circle cx="1175" cy="140" r="7"/>
+    <circle cx="1195" cy="141" r="7"/>
+  </g>
+  <line x1="910" y1="153" x2="1170" y2="153" stroke="#475569" stroke-width="4"/>
+  <text x="977" y="184" class="value">汇总 97.89</text>
+  <text x="970" y="560" class="label">overcast · 阴</text>
+  <text x="979" y="586" class="tick">13 天 · 559 个点</text>
+  <text x="970" y="609" class="tick">逐日 96.36–98.48</text>
+
+  <text x="64" y="660" class="tick">来源：Stanford 主报告的 21 天共同测试集定义；超短期多点 forecast.parquet 按 BAF 逐日重算</text>
+  <text x="64" y="683" class="tick">汇总值按各天气组全部发电时段样本计算；圆点为逐日 λ</text>
+</svg>

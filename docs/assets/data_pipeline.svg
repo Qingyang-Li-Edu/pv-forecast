@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" role="img" aria-labelledby="title desc">
+  <title id="title">光伏预测数据处理三阶段流程</title>
+  <desc id="desc">杭研和斯坦福的原始数据经过 Ingest、Enrich 和 Build，生成五个预测尺度使用的 Feature CSV。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 0; fill: #172033; }
+      .title { font-size: 28px; font-weight: 600; }
+      .stage { font-size: 20px; font-weight: 600; fill: #ffffff; }
+      .label { font-size: 17px; font-weight: 600; }
+      .detail { font-size: 14px; fill: #526174; }
+      .lane { font-size: 14px; font-weight: 600; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .flow { fill: none; stroke: #475569; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1440" height="760" fill="#f8fafc"/>
+  <text x="60" y="54" class="title">从原始数据到训练特征</text>
+  <text x="60" y="82" class="detail">站点差异在 Ingest 层收敛，后续模块共享数据契约</text>
+
+  <rect x="55" y="116" width="385" height="54" rx="6" fill="#0f766e"/>
+  <text x="82" y="150" class="stage">Stage 1 · Ingest</text>
+  <rect x="527" y="116" width="385" height="54" rx="6" fill="#1d4ed8"/>
+  <text x="554" y="150" class="stage">Stage 2 · Enrich</text>
+  <rect x="999" y="116" width="385" height="54" rx="6" fill="#b45309"/>
+  <text x="1026" y="150" class="stage">Stage 3 · Build</text>
+
+  <rect x="80" y="202" width="335" height="88" rx="6" class="box"/>
+  <rect x="80" y="202" width="8" height="88" rx="4" fill="#0f766e"/>
+  <text x="106" y="232" class="label">杭研 PV</text>
+  <text x="106" y="258" class="detail">tar.gz / algo.log / NB_2</text>
+  <text x="106" y="279" class="detail">日期检测、正则提取、1 min 重采样</text>
+
+  <rect x="80" y="310" width="335" height="88" rx="6" class="box"/>
+  <rect x="80" y="310" width="8" height="88" rx="4" fill="#0891b2"/>
+  <text x="106" y="340" class="label">斯坦福 PV</text>
+  <text x="106" y="366" class="detail">2017 / 2018 / 2019 年度 CSV</text>
+  <text x="106" y="387" class="detail">列映射、负值截断、拼接与去重</text>
+
+  <rect x="80" y="418" width="335" height="88" rx="6" class="box"/>
+  <rect x="80" y="418" width="8" height="88" rx="4" fill="#ca8a04"/>
+  <text x="106" y="448" class="label">天气与天气标签</text>
+  <text x="106" y="474" class="detail">Open-Meteo 小时数据</text>
+  <text x="106" y="495" class="detail">R_cs + VI → 3 类 GMM</text>
+
+  <rect x="80" y="526" width="335" height="88" rx="6" class="box"/>
+  <rect x="80" y="526" width="8" height="88" rx="4" fill="#7c3aed"/>
+  <text x="106" y="556" class="label">鱼眼云图</text>
+  <text x="106" y="582" class="detail">原始图片物理特征</text>
+  <text x="106" y="603" class="detail">或 parquet 缓存转换为 CSV</text>
+
+  <text x="80" y="659" class="lane" fill="#0f766e">标准输出</text>
+  <text x="80" y="684" class="detail">pv_all.csv · weather_full.csv</text>
+  <text x="80" y="707" class="detail">weather_labels_auto.csv · image_features.csv</text>
+
+  <rect x="552" y="202" width="335" height="88" rx="6" class="box"/>
+  <text x="578" y="232" class="label">solar_physics</text>
+  <text x="578" y="258" class="detail">太阳位置、晴空功率、CSI</text>
+  <text x="578" y="279" class="detail">站点经纬度、海拔和容量参与计算</text>
+
+  <rect x="552" y="310" width="335" height="88" rx="6" class="box"/>
+  <text x="578" y="340" class="label">weather_features</text>
+  <text x="578" y="366" class="detail">issue 时刻因果 lag</text>
+  <text x="578" y="387" class="detail">辐照、云量、温湿度与风速</text>
+
+  <rect x="552" y="418" width="335" height="88" rx="6" class="box"/>
+  <text x="578" y="448" class="label">sky_image_features</text>
+  <text x="578" y="474" class="detail">太阳邻域、云量与厚度代理</text>
+  <text x="578" y="495" class="detail">输入缺失时由配置关闭图像分支</text>
+
+  <rect x="552" y="526" width="335" height="88" rx="6" class="box"/>
+  <text x="578" y="556" class="label">cloud_dynamics</text>
+  <text x="578" y="582" class="detail">光流速度、朝日方向、差分与斜率</text>
+  <text x="578" y="603" class="detail">仅使用 issue_time 及以前信息</text>
+
+  <rect x="1024" y="220" width="335" height="148" rx="6" class="box"/>
+  <rect x="1024" y="220" width="8" height="148" rx="4" fill="#0f766e"/>
+  <text x="1050" y="252" class="label">短时域 Builder</text>
+  <text x="1050" y="280" class="detail">single_point · 1/2/5/15 min</text>
+  <text x="1050" y="304" class="detail">ultra_short · 15…240 min</text>
+  <text x="1050" y="332" class="detail">CSI 历史 + 天气 lag + 可选云图</text>
+  <text x="1050" y="354" class="detail">目标：residual CSI</text>
+
+  <rect x="1024" y="398" width="335" height="148" rx="6" class="box"/>
+  <rect x="1024" y="398" width="8" height="148" rx="4" fill="#b45309"/>
+  <text x="1050" y="430" class="label">长时域 Builder</text>
+  <text x="1050" y="458" class="detail">day_ahead · 24 h</text>
+  <text x="1050" y="482" class="detail">short_term · 72 h · medium_term · 240 h</text>
+  <text x="1050" y="510" class="detail">issue 观测 + 历史日统计</text>
+  <text x="1050" y="532" class="detail">目标：direct CSI</text>
+
+  <rect x="1024" y="590" width="335" height="102" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="1050" y="624" class="label">Feature CSV</text>
+  <text x="1050" y="650" class="detail">每行 = issue_time × horizon_min</text>
+  <text x="1050" y="673" class="detail">train / validation / test 显式切分</text>
+
+  <path d="M440 390 H512" class="flow"/>
+  <path d="M912 390 H984" class="flow"/>
+</svg>

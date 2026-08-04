@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 700" role="img" aria-labelledby="title desc">
+  <title id="title">三种 LightGBM 模型架构</title>
+  <desc id="desc">超短期单点使用 61 个特征和四个独立模型；超短期多点使用 84 个特征、20 列缩放和一个统一模型；日前、短期和中期使用 24 个特征和单模型。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 0; fill: #172033; }
+      .title { font-size: 28px; font-weight: 600; }
+      .head { font-size: 19px; font-weight: 600; fill: #ffffff; }
+      .label { font-size: 17px; font-weight: 600; }
+      .detail { font-size: 14px; fill: #526174; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .flow { stroke: #64748b; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1440" height="700" fill="#f8fafc"/>
+  <text x="56" y="50" class="title">三种架构对应三类 horizon 结构</text>
+  <text x="56" y="79" class="detail">特征数、缩放范围和模型数量以当前 YAML 配置与训练代码为准</text>
+
+  <g transform="translate(55 115)">
+    <rect width="410" height="54" rx="6" fill="#2563eb"/>
+    <text x="24" y="34" class="head">per_horizon · 超短期单点</text>
+    <rect y="78" width="410" height="90" rx="6" class="box"/>
+    <text x="24" y="110" class="label">61 个特征 · 不缩放</text>
+    <text x="24" y="138" class="detail">高频 CSI、云图与光流、天气软分类</text>
+    <line x1="205" y1="168" x2="205" y2="202" class="flow"/>
+    <rect y="207" width="410" height="115" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="24" y="239" class="label">4 个独立 LGBMRegressor</text>
+    <text x="24" y="269" class="detail">h = 1 / 2 / 5 / 15 min</text>
+    <text x="24" y="296" class="detail">每个 horizon 独立验证 SP fallback</text>
+    <line x1="205" y1="322" x2="205" y2="356" class="flow"/>
+    <rect y="361" width="410" height="128" rx="6" class="box"/>
+    <text x="24" y="393" class="label">Residual CSI</text>
+    <text x="24" y="423" class="detail">y = CSI(target) - CSI(issue)</text>
+    <text x="24" y="451" class="detail">输出 4 个预测点与 4 个模型文件</text>
+    <text x="24" y="477" class="detail">路由按 horizon 写入 manifest</text>
+  </g>
+
+  <g transform="translate(515 115)">
+    <rect width="410" height="54" rx="6" fill="#0f766e"/>
+    <text x="24" y="34" class="head">multi_horizon_unified · 超短期多点</text>
+    <rect y="78" width="410" height="90" rx="6" class="box"/>
+    <text x="24" y="110" class="label">84 个特征 · 缩放 20 列</text>
+    <text x="24" y="138" class="detail">61 维基础 + 22 维天气 lag + horizon_min</text>
+    <line x1="205" y1="168" x2="205" y2="202" class="flow"/>
+    <rect y="207" width="410" height="115" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+    <text x="24" y="239" class="label">1 个统一 LGBMRegressor</text>
+    <text x="24" y="269" class="detail">horizon_min 作为连续输入</text>
+    <text x="24" y="296" class="detail">一个模型共享全部 16 个 horizon</text>
+    <line x1="205" y1="322" x2="205" y2="356" class="flow"/>
+    <rect y="361" width="410" height="128" rx="6" class="box"/>
+    <text x="24" y="393" class="label">Residual CSI</text>
+    <text x="24" y="423" class="detail">15–240 min，每 15 min 一点</text>
+    <text x="24" y="451" class="detail">输出 model.joblib</text>
+    <text x="24" y="477" class="detail">同时保存 feature_scalers.joblib</text>
+  </g>
+
+  <g transform="translate(975 115)">
+    <rect width="410" height="54" rx="6" fill="#b45309"/>
+    <text x="24" y="34" class="head">single_model · 长时域</text>
+    <rect y="78" width="410" height="90" rx="6" class="box"/>
+    <text x="24" y="110" class="label">24 个特征 · 不缩放</text>
+    <text x="24" y="138" class="detail">issue 观测、历史日统计、太阳几何</text>
+    <line x1="205" y1="168" x2="205" y2="202" class="flow"/>
+    <rect y="207" width="410" height="115" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+    <text x="24" y="239" class="label">每个尺度 1 个 LGBMRegressor</text>
+    <text x="24" y="269" class="detail">forecast_horizon_min 作为输入</text>
+    <text x="24" y="296" class="detail">日前 / 短期 / 中期分别训练</text>
+    <line x1="205" y1="322" x2="205" y2="356" class="flow"/>
+    <rect y="361" width="410" height="128" rx="6" class="box"/>
+    <text x="24" y="393" class="label">Direct CSI</text>
+    <text x="24" y="423" class="detail">y = CSI(target)</text>
+    <text x="24" y="451" class="detail">输出 96 / 288 / 960 个预测点</text>
+    <text x="24" y="477" class="detail">每个尺度保存一个 model.joblib</text>
+  </g>
+
+  <text x="56" y="654" class="detail">三类架构共用功率还原、Generation Gate、误差区间和 model_manifest.json 数据契约。</text>
+</svg>

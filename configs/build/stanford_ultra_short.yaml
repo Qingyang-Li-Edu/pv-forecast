@@ -1,0 +1,85 @@
+# Builds the feature dataset consumed by configs/stanford_ultra_short.yaml. Run with:
+#   solar-forecast fetch-weather configs/dataset_build/stanford_ultra_short.yaml
+#   solar-forecast build-dataset configs/dataset_build/stanford_ultra_short.yaml --scale ultra_short
+project:
+  name: stanford_ultra_short
+  scale: ultra_short
+  timezone: America/Los_Angeles
+  random_seed: 42
+
+paths:
+  pv_path: ${data_root}/stanford/source/pv.csv
+  weather_label_path: ${data_root}/stanford/source/weather_labels.csv
+  weather_source_path: ${data_root}/stanford/source/weather_obs.csv
+  image_feature_path: ${data_root}/stanford/cloud/features.csv
+  image_index_path: ${data_root}/stanford/cloud/index.csv
+  source_dir: ${data_root}/stanford/source
+  cloud_dir: ${data_root}/stanford/cloud
+  dataset_dir: ${data_root}/stanford/dataset
+  dataset_path: ${data_root}/stanford/dataset/ultra_short.csv
+  split_path: ${output_root}/dataset_build/stanford/ultra_short/split.json
+  feature_manifest_path: ${output_root}/dataset_build/stanford/ultra_short/manifest.json
+
+data:
+  start_date: '2017-03-09'
+  end_date: '2019-10-27'
+
+site:
+  latitude: 37.4275
+  longitude: -122.1697
+  altitude_m: 23
+  capacity_kw: 30.1
+
+time:
+  start: '2017-03-09'
+  end: '2019-10-27'
+  pv_frequency: 1min
+  pv_timestamp_format: null
+  forecast_frequency: 15min
+  issue_frequency_minutes: 15
+  issue_hours_local: []
+  horizon_minutes: [15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240]
+
+split:
+  use_validation: true
+  test_dates:
+    contiguous: ['2019-10-05', '2019-10-06', '2019-10-07', '2019-10-08', '2019-10-09', '2019-10-10',
+                 '2019-10-11', '2019-10-12', '2019-10-13', '2019-10-14', '2019-10-15',
+                 '2019-10-16', '2019-10-17', '2019-10-18', '2019-10-19', '2019-10-20',
+                 '2019-10-21', '2019-10-22', '2019-10-23', '2019-10-24', '2019-10-25']
+  validation_strategy:
+    type: last_n_days
+    n_days: 20
+
+clear_sky:
+  model: ineichen
+  gate_threshold_kw: 0.1
+  csi_clip_max: 1.5
+  pred_csi_clip_max: 1.25
+
+image:
+  enabled: true
+  source_dir: ${raw_data_root}/stanford/images
+  sample_frequency: 1min
+  merge_tolerance_minutes: 2
+  base_columns: [sun_region_cloud_ratio_physical, cloud_coverage_proxy, cloud_thickness_proxy]
+  dynamic:
+    diff_minutes: [5, 15]
+    slope_minutes: 15
+  fisheye:
+    radius_ratio: 0.47
+    output_width: 160
+    output_height: 80
+    marker_points: null
+  sun_roi_radius_px: 6
+  flow_width: 80
+  flow_height: 40
+  flow_max_gap_seconds: 900
+  workers: 4
+
+weather_fetch:
+  start_date: '2017-03-09'
+  end_date: '2019-10-27'
+  hourly_vars: [shortwave_radiation, direct_radiation, diffuse_radiation, direct_normal_irradiance,
+    temperature_2m, relative_humidity_2m, wind_speed_10m, wind_direction_10m, cloud_cover,
+    cloud_cover_low, cloud_cover_mid, cloud_cover_high, precipitation]

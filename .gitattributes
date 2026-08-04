@@ -1,0 +1,12 @@
+# HTML 报告里的图片与数据
+outputs/reports/**/*.png filter=lfs diff=lfs merge=lfs -text
+outputs/reports/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+outputs/reports/**/*.csv filter=lfs diff=lfs merge=lfs -text
+outputs/reports/**/*.parquet filter=lfs diff=lfs merge=lfs -text
+
+# 参考资料 PDF
+行业范例文献/**/*.pdf filter=lfs diff=lfs merge=lfs -text
+两个细则/**/*.pdf filter=lfs diff=lfs merge=lfs -text
+
+# Notebook 按文本处理，便于 diff
+*.ipynb -text

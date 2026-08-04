@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720" role="img" aria-labelledby="title desc">
+  <title id="title">LightGBM 两类训练路径</title>
+  <desc id="desc">per_horizon 和 multi_horizon_unified 先用验证集选择迭代轮数，再合并训练集和验证集重训；single_model 在训练尾部留出验证段并只拟合一次。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 0; fill: #172033; }
+      .title { font-size: 28px; font-weight: 600; }
+      .head { font-size: 20px; font-weight: 600; fill: #ffffff; }
+      .label { font-size: 16px; font-weight: 600; }
+      .detail { font-size: 14px; fill: #526174; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .flow { stroke: #64748b; stroke-width: 2; marker-end: url(#arrow); }
+      .num { font-size: 14px; font-weight: 600; fill: #ffffff; }
+    </style>
+  </defs>
+  <rect width="1440" height="720" fill="#f8fafc"/>
+  <text x="56" y="50" class="title">训练路径由架构决定</text>
+  <text x="56" y="79" class="detail">Early stopping patience = 50；测试集不参与模型拟合</text>
+
+  <rect x="55" y="112" width="855" height="54" rx="6" fill="#0f766e"/>
+  <text x="82" y="146" class="head">per_horizon / multi_horizon_unified · 两阶段</text>
+
+  <g transform="translate(70 205)">
+    <rect width="176" height="126" rx="6" class="box"/>
+    <circle cx="24" cy="24" r="15" fill="#0f766e"/><text x="20" y="29" class="num">1</text>
+    <text x="24" y="61" class="label">按 split 取数</text>
+    <text x="24" y="89" class="detail">train / validation</text>
+    <text x="24" y="112" class="detail">过滤有效训练行</text>
+  </g>
+  <line x1="246" y1="268" x2="286" y2="268" class="flow"/>
+  <g transform="translate(286 205)">
+    <rect width="176" height="126" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+    <circle cx="24" cy="24" r="15" fill="#0f766e"/><text x="20" y="29" class="num">2</text>
+    <text x="24" y="61" class="label">阶段一拟合</text>
+    <text x="24" y="89" class="detail">validation RMSE</text>
+    <text x="24" y="112" class="detail">early stopping</text>
+  </g>
+  <line x1="462" y1="268" x2="502" y2="268" class="flow"/>
+  <g transform="translate(502 205)">
+    <rect width="176" height="126" rx="6" class="box"/>
+    <circle cx="24" cy="24" r="15" fill="#0f766e"/><text x="20" y="29" class="num">3</text>
+    <text x="24" y="61" class="label">确定轮数</text>
+    <text x="24" y="89" class="detail">读取 best_iteration</text>
+    <text x="24" y="112" class="detail">固定 n_estimators</text>
+  </g>
+  <line x1="678" y1="268" x2="718" y2="268" class="flow"/>
+  <g transform="translate(718 205)">
+    <rect width="176" height="126" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+    <circle cx="24" cy="24" r="15" fill="#0f766e"/><text x="20" y="29" class="num">4</text>
+    <text x="24" y="61" class="label">阶段二重训</text>
+    <text x="24" y="89" class="detail">合并 train + validation</text>
+    <text x="24" y="112" class="detail">拟合最终模型</text>
+  </g>
+
+  <rect x="55" y="371" width="855" height="118" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="82" y="407" class="label">架构差异</text>
+  <text x="82" y="439" class="detail">per_horizon：每个 horizon 独立执行，并在验证集比较 LightGBM 与 Smart Persistence。</text>
+  <text x="82" y="466" class="detail">multi_horizon_unified：Scaler 只在 train 上拟合，再转换 validation 和最终合并数据。</text>
+
+  <rect x="960" y="112" width="425" height="54" rx="6" fill="#b45309"/>
+  <text x="987" y="146" class="head">single_model · 单次拟合</text>
+  <g transform="translate(980 205)">
+    <rect width="385" height="112" rx="6" class="box"/>
+    <circle cx="26" cy="26" r="15" fill="#b45309"/><text x="22" y="31" class="num">1</text>
+    <text x="54" y="32" class="label">按时间排序训练数据</text>
+    <text x="26" y="67" class="detail">尾部 20% 作为验证段</text>
+    <text x="26" y="91" class="detail">验证段最多 50,000 行</text>
+  </g>
+  <line x1="1172" y1="317" x2="1172" y2="351" class="flow"/>
+  <g transform="translate(980 356)">
+    <rect width="385" height="112" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+    <circle cx="26" cy="26" r="15" fill="#b45309"/><text x="22" y="31" class="num">2</text>
+    <text x="54" y="32" class="label">一次拟合并 early stop</text>
+    <text x="26" y="67" class="detail">目标为 direct CSI</text>
+    <text x="26" y="91" class="detail">保留本次模型，不执行合并重训</text>
+  </g>
+  <line x1="1172" y1="468" x2="1172" y2="502" class="flow"/>
+  <g transform="translate(980 507)">
+    <rect width="385" height="112" rx="6" class="box"/>
+    <circle cx="26" cy="26" r="15" fill="#b45309"/><text x="22" y="31" class="num">3</text>
+    <text x="54" y="32" class="label">保存模型与训练摘要</text>
+    <text x="26" y="67" class="detail">model.joblib</text>
+    <text x="26" y="91" class="detail">记录 train_rows 与 best_iteration</text>
+  </g>
+
+  <rect x="55" y="535" width="855" height="84" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="82" y="569" class="label">共同输出</text>
+  <text x="82" y="598" class="detail">最终模型 → test 预测 → Generation Gate → 经验误差区间 → metrics / forecast / manifest</text>
+  <text x="56" y="680" class="detail">P10–P90 宽度在预测结果上按 horizon 的绝对误差分位数计算，并对 horizon 做单调累积。</text>
+</svg>

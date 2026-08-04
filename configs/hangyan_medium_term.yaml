@@ -1,0 +1,75 @@
+_inherit:
+  - base.yaml
+  - site/hangyan.yaml
+
+site_name: hangyan
+scale_name: medium_term
+
+data:
+  path: ${data_root}/hangyan/dataset/medium_term.csv
+  issue_hours_local: [8, 20]
+
+scale:
+  name: medium_term
+  freq: 15min
+  horizon_range: {start: 15, stop: 15360, step: 15}
+  prediction_length: 1024
+  description: "共同测试集中期 256h：direct-csi 单 LightGBM。"
+
+model:
+  name: lightgbm
+  architecture: single_model
+  target_type: direct_csi
+  random_state: 42
+  params:
+    n_estimators: 2000
+    learning_rate: 0.03
+    max_depth: 8
+    num_leaves: 63
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    min_child_samples: 30
+    random_state: 42
+    n_jobs: -1
+    verbose: -1
+  features:
+  - csi_issue
+  - csi_rollmean_60_at_issue
+  - forecast_horizon_min
+  - hour_sin
+  - hour_cos
+  - month_sin
+  - month_cos
+  - target_solar_elevation
+  - p_clear_target
+  - obs_cloud_cover_issue_hour
+  - obs_shortwave_radiation_issue_hour
+  - obs_temperature_2m_issue_hour
+  - obs_wind_speed_10m_issue_hour
+  - obs_diffuse_radiation_issue_hour
+  - obs_direct_normal_irradiance_issue_hour
+  - obs_relative_humidity_2m_issue_hour
+  - R_cs_daily_yesterday
+  - R_cs_daily_3d_avg_yesterday
+  - R_cs_daily_7d_avg_yesterday
+  - VI_60min_yesterday
+  - daily_energy_kwh_yesterday
+  - weather_soft_0
+  - weather_soft_1
+  - weather_soft_2
+  - nwp_shortwave_radiation
+  - nwp_direct_radiation
+  - nwp_diffuse_radiation
+  - nwp_direct_normal_irradiance
+  - nwp_temperature_2m
+  - nwp_cloud_cover
+  - nwp_cloud_cover_low
+  - nwp_cloud_cover_mid
+  - nwp_cloud_cover_high
+  - nwp_wind_speed_10m
+  - nwp_relative_humidity_2m
+  scaling:
+    enabled: false
+    columns: []

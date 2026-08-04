@@ -1,0 +1,99 @@
+_inherit:
+  - base.yaml
+  - site/stanford.yaml
+
+site_name: stanford
+scale_name: single_point
+
+data:
+  path: ${data_root}/stanford/dataset/single_point.csv
+  csi_clip_max: 1.5
+
+scale:
+  name: single_point
+  freq: 1min
+  horizon_minutes: [1, 2, 5, 15]
+  prediction_length: 4
+  description: "21天共同测试集单点预测：1/2/5/15 分钟 per-horizon residual LightGBM。"
+  issue_frequency_minutes: 1
+
+model:
+  name: lightgbm
+  architecture: per_horizon
+  target_type: residual
+  random_state: 42
+  params:
+    n_estimators: 650
+    learning_rate: 0.03
+    num_leaves: 47
+    subsample: 0.85
+    colsample_bytree: 0.85
+    reg_alpha: 0.05
+    reg_lambda: 0.05
+    random_state: 42
+    verbose: -1
+  features:
+  - csi_issue
+  - csi_lag_1
+  - csi_lag_2
+  - csi_lag_3
+  - csi_lag_5
+  - csi_lag_10
+  - csi_lag_15
+  - csi_lag_30
+  - csi_lag_60
+  - csi_lag_120
+  - csi_lag_240
+  - csi_delta_1
+  - csi_delta_5
+  - csi_delta_15
+  - csi_delta_30
+  - csi_delta_60
+  - csi_delta2_1
+  - csi_d1_rollmean_5
+  - csi_d1_rollmean_15
+  - csi_d1_rollmean_30
+  - csi_d1_rollstd_5
+  - csi_d1_rollstd_15
+  - csi_d1_rollstd_30
+  - csi_d2_rollmean_15
+  - csi_d2_rollstd_15
+  - ramp_count_15
+  - ramp_count_60
+  - csi_rollmean_5
+  - csi_rollmean_15
+  - csi_rollmean_30
+  - csi_rollmean_60
+  - csi_rollstd_15
+  - csi_rollstd_60
+  - cloud_coverage_proxy
+  - cloud_thickness_proxy
+  - sun_region_cloud_ratio_physical
+  - sun_region_valid
+  - cloud_flow_dx_mean
+  - cloud_flow_dy_mean
+  - cloud_flow_speed_mean
+  - cloud_flow_toward_sun
+  - cloud_flow_valid
+  - sun_region_cloud_ratio_physical_diff_5m
+  - sun_region_cloud_ratio_physical_diff_15m
+  - sun_region_cloud_ratio_physical_slope_15m
+  - cloud_coverage_proxy_diff_5m
+  - cloud_coverage_proxy_diff_15m
+  - cloud_coverage_proxy_slope_15m
+  - cloud_thickness_proxy_diff_5m
+  - cloud_thickness_proxy_diff_15m
+  - cloud_thickness_proxy_slope_15m
+  - weather_prev_day_soft_0
+  - weather_prev_day_soft_1
+  - weather_prev_day_soft_2
+  - p_clear_target
+  - target_solar_elevation
+  - hour_sin
+  - hour_cos
+  - month_sin
+  - month_cos
+  - is_warmup_period
+  scaling:
+    enabled: false
+    columns: []

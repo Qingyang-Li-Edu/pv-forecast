@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg
+*.egg-info/
+.eggs/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Python build output (anchored to repo root so outputs/build/ is NOT ignored)
+/build/
+/dist/
+
+# OS / editor
+.DS_Store
+.claude/
+.cursor/
+.vscode/
+.idea/
+.obsidian/
+
+# Node — 两个细则/preview 的依赖与构建产物，用 npm install 重装
+node_modules/
+两个细则/preview/dist/
+
+# 运行期临时目录
+.tmp_feature_parity/
+notebooks/outputs/
+inputs/
+artifacts/
+
+# 大文件托管在 HuggingFace，见 README「数据与模型」
+data/
+outputs/candidates/**/*.joblib
+outputs/candidates/**/prediction_records.*
+outputs/candidates/**/forecast.parquet
