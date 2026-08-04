@@ -1,19 +1,19 @@
 :root {
-    --sky-0: #f2f8f4;
-  --sky-1: #e0f0e6;
-  --navy-950: #1a2f25;
-  --navy-900: #243d30;
-  --navy-800: #2d5040;
-  --sky-600: #3a8a5c;
-  --sky-300: #7acca0;
-  --sky-200: #b5e4cc;
-  --sky-100: #d8f2e5;
-  --gold-600: #8b6914;
-  --gold-500: #a88420;
-  --gold-200: #f0e0b0;
-  --ink: #1a2420;
-  --muted: #4a5e52;
-  --line: #c0d8cc;
+  --sky-0: #f4fbff;
+  --sky-1: #e5f4ff;
+  --navy-950: #062a43;
+  --navy-900: #073b5c;
+  --navy-800: #0c4a6e;
+  --sky-600: #0284c7;
+  --sky-300: #7dd3fc;
+  --sky-200: #bae6fd;
+  --sky-100: #e0f2fe;
+  --gold-600: #b56d00;
+  --gold-500: #d48a00;
+  --gold-200: #fde7a3;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #c9dfec;
   --panel: #ffffff;
   --green: #15803d;
   --green-soft: #dcfce7;
@@ -50,9 +50,9 @@ button:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visib
   isolation: isolate;
   display: flex;
   align-items: stretch;
-  background-color: #5a7a60;
-  background-image: url("hangzhou.jpg");
-  background-position: center 40%;
+  background-color: #74b7df;
+  background-image: url("cloud.jpg");
+  background-position: center 23%;
   background-size: cover;
   border-bottom: 4px solid var(--gold-500);
 }
@@ -61,7 +61,7 @@ button:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visib
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(90deg, rgba(20, 40, 28, 0.92) 0%, rgba(20, 40, 28, 0.78) 43%, rgba(20, 40, 28, 0.22) 72%, rgba(20, 40, 28, 0.40) 100%);
+  background: linear-gradient(90deg, rgba(3, 28, 47, 0.92) 0%, rgba(3, 28, 47, 0.78) 43%, rgba(3, 28, 47, 0.28) 72%, rgba(3, 28, 47, 0.48) 100%);
   content: "";
 }
 
@@ -153,11 +153,11 @@ button:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visib
   text-align: left;
 }
 
-.kpi-card:hover, .kpi-card:focus-visible { background: rgba(122, 204, 160, 0.12); }
+.kpi-card:hover, .kpi-card:focus-visible { background: rgba(125, 211, 252, 0.12); }
 .kpi-card:first-child { border-left: 0; }
-.kpi-name { display: block; color: #b5e4cc; font-size: 11px; font-weight: 750; letter-spacing: 0.05em; }
-.kpi-value { display: block; min-height: 26px; margin-top: 3px; color: #f0e0b0; font-size: 18px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.kpi-sub { display: block; margin-top: 3px; color: #c0ddc8; font-size: 11px; line-height: 1.45; }
+.kpi-name { display: block; color: #c7e8fa; font-size: 11px; font-weight: 750; letter-spacing: 0.05em; }
+.kpi-value { display: block; min-height: 26px; margin-top: 3px; color: #ffe08a; font-size: 18px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.kpi-sub { display: block; margin-top: 3px; color: #d5eefd; font-size: 11px; line-height: 1.45; }
 
 .tab-nav { position: sticky; top: 0; z-index: 20; overflow-x: auto; background: rgba(255, 255, 255, 0.98); border-bottom: 2px solid var(--sky-200); box-shadow: 0 4px 12px rgba(7, 59, 92, 0.06); }
 .tab-nav-inner { display: flex; min-width: max-content; }

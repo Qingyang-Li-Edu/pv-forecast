@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-07-31T01:40:18.456918+00:00",
+  "generated_at_utc": "2026-08-04T07:10:36.186275+00:00",
   "run_id": "20260730_retrain_v2",
   "site": "stanford",
   "site_label": "Stanford 站",
@@ -25,7 +25,6 @@
   "source_paths": {
     "candidate_verification": "outputs/candidates/20260730_retrain_v2/evaluation/candidate_verification.json",
     "common_test": "outputs/candidates/20260730_retrain_v2/evaluation/stanford/common_test_metrics.json",
-    "legacy_root": "archive/legacy/2026-07-29_pre_retrain/pipeline_run/outputs/lightgbm",
     "scales": {
       "single_point": {
         "prediction_records": "outputs/candidates/20260730_retrain_v2/lightgbm/single_point/stanford/artifacts/prediction_records.parquet",
@@ -17366,128 +17365,6 @@
       }
     ],
     "run_id": "20260730_retrain_v2"
-  },
-  "comparisons": {
-    "single_point": {
-      "legacy_path": "archive/legacy/2026-07-29_pre_retrain/pipeline_run/outputs/lightgbm/single_point/stanford/artifacts/forecast.parquet",
-      "common_prediction_keys": 120960,
-      "common_target_start": "2019-10-05T00:00:00",
-      "common_target_end": "2019-10-25T23:59:00",
-      "legacy_target_max_abs_difference_kw": 9.536328136050543e-07,
-      "generation_flag_agree": true,
-      "status": "comparable_exact_shared_keys",
-      "reason": "新旧预测在共同键上的实际值和发电时段标记一致。",
-      "comparison_type": "common_prediction_key_pointwise",
-      "generation_rows": 54476,
-      "current": {
-        "rmse_kw": 1.3562419321504913,
-        "accuracy_pct": 95.49421284999838
-      },
-      "legacy": {
-        "rmse_kw": 1.3239218364102703,
-        "accuracy_pct": 95.60158858335458
-      },
-      "delta": {
-        "rmse_kw": 0.03232009574022099,
-        "accuracy_pct": -0.10737573335620709
-      }
-    },
-    "ultra_short": {
-      "legacy_path": "archive/legacy/2026-07-29_pre_retrain/pipeline_run/outputs/lightgbm/ultra_short/stanford/artifacts/forecast.parquet",
-      "common_prediction_keys": 32256,
-      "common_target_start": "2019-10-05T00:00:00",
-      "common_target_end": "2019-10-25T23:45:00",
-      "legacy_target_max_abs_difference_kw": 9.535302751828567e-07,
-      "generation_flag_agree": true,
-      "status": "comparable_exact_shared_keys",
-      "reason": "新旧预测在共同键上的实际值和发电时段标记一致。",
-      "comparison_type": "common_prediction_key_pointwise",
-      "generation_rows": 14512,
-      "current": {
-        "rmse_kw": 2.2865443634152323,
-        "accuracy_pct": 92.40350709828826
-      },
-      "legacy": {
-        "rmse_kw": 2.0189806952910367,
-        "accuracy_pct": 93.29242293923244
-      },
-      "delta": {
-        "rmse_kw": 0.2675636681241955,
-        "accuracy_pct": -0.8889158409441791
-      }
-    },
-    "day_ahead": {
-      "legacy_path": "archive/legacy/2026-07-29_pre_retrain/pipeline_run/outputs/lightgbm/day_ahead/stanford/artifacts/forecast.parquet",
-      "common_prediction_keys": 2016,
-      "common_target_start": "2019-10-05T00:00:00",
-      "common_target_end": "2019-10-25T23:45:00",
-      "legacy_target_max_abs_difference_kw": 9.535302751828567e-07,
-      "generation_flag_agree": true,
-      "status": "comparable_exact_shared_keys",
-      "reason": "新旧预测在共同键上的实际值和发电时段标记一致。",
-      "comparison_type": "common_prediction_key_pointwise",
-      "generation_rows": 907,
-      "current": {
-        "rmse_kw": 2.327689995238284,
-        "accuracy_pct": 92.26681064704889
-      },
-      "legacy": {
-        "rmse_kw": 2.3003476791801973,
-        "accuracy_pct": 92.35764890637809
-      },
-      "delta": {
-        "rmse_kw": 0.02734231605808679,
-        "accuracy_pct": -0.0908382593292032
-      }
-    },
-    "short_term": {
-      "legacy_path": "archive/legacy/2026-07-29_pre_retrain/pipeline_run/outputs/lightgbm/short_term/stanford/artifacts/forecast.parquet",
-      "common_prediction_keys": 12096,
-      "common_target_start": "2019-10-05T00:00:00",
-      "common_target_end": "2019-10-25T23:45:00",
-      "legacy_target_max_abs_difference_kw": 9.535302751828567e-07,
-      "generation_flag_agree": true,
-      "status": "comparable_exact_shared_keys",
-      "reason": "新旧预测在共同键上的实际值和发电时段标记一致。",
-      "comparison_type": "common_prediction_key_pointwise",
-      "generation_rows": 5442,
-      "current": {
-        "rmse_kw": 2.2701424350793595,
-        "accuracy_pct": 92.45799855455363
-      },
-      "legacy": {
-        "rmse_kw": 2.8078539205619815,
-        "accuracy_pct": 90.67158165926253
-      },
-      "delta": {
-        "rmse_kw": -0.5377114854826219,
-        "accuracy_pct": 1.7864168952910973
-      }
-    },
-    "medium_term": {
-      "legacy_path": "archive/legacy/2026-07-29_pre_retrain/pipeline_run/outputs/lightgbm/medium_term/stanford/artifacts/forecast.parquet",
-      "common_prediction_keys": 40320,
-      "common_target_start": "2019-10-05T00:00:00",
-      "common_target_end": "2019-10-25T23:45:00",
-      "legacy_target_max_abs_difference_kw": 9.535302751828567e-07,
-      "generation_flag_agree": true,
-      "status": "comparable_exact_shared_keys",
-      "reason": "新旧预测在共同键上的实际值和发电时段标记一致。",
-      "comparison_type": "common_prediction_key_pointwise",
-      "generation_rows": 18140,
-      "current": {
-        "rmse_kw": 2.1657859181178205,
-        "accuracy_pct": 92.80469794645242
-      },
-      "legacy": {
-        "rmse_kw": 2.746431658033928,
-        "accuracy_pct": 90.87564233211319
-      },
-      "delta": {
-        "rmse_kw": -0.5806457399161076,
-        "accuracy_pct": 1.9290556143392337
-      }
-    }
   },
   "daily_latest": {
     "single_point": [

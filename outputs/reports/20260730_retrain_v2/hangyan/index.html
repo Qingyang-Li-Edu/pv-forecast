@@ -78,57 +78,6 @@
       </section>
 
       <section class="content-section">
-        <h2>本轮重训规格</h2>
-        <p class="section-intro">在引入 NWP 数据、修正尺度定义后的完整重训。以下汇总本轮训练的关键契约。</p>
-        <div class="summary-band" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
-          <div class="summary-cell"><span class="summary-label">站点</span><strong class="summary-value">杭研</strong></div>
-          <div class="summary-cell"><span class="summary-label">模型数</span><strong class="summary-value">7</strong></div>
-          <div class="summary-cell"><span class="summary-label">训练数据</span><strong class="summary-value">~59 天</strong></div>
-          <div class="summary-cell"><span class="summary-label">评估窗口</span><strong class="summary-value">21 天</strong></div>
-        </div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>尺度</th><th>模型架构</th><th class="number">特征维度</th><th>目标类型</th><th class="number">预测点数</th><th>时域</th></tr></thead>
-          <tbody>
-            <tr><td><strong>单点</strong></td><td>per_horizon（4 个独立 LightGBM）</td><td class="number">61</td><td>residual</td><td class="number">4</td><td>1/2/5/15 min</td></tr>
-            <tr><td><strong>超短期</strong></td><td>multi_horizon_unified</td><td class="number">84</td><td>residual</td><td class="number">16</td><td>15min–4h</td></tr>
-            <tr><td><strong>日前</strong></td><td>single_model / direct_csi</td><td class="number">35</td><td>direct_csi</td><td class="number">96</td><td>24h</td></tr>
-            <tr><td><strong>短期</strong></td><td>single_model / direct_csi</td><td class="number">35</td><td>direct_csi</td><td class="number">384</td><td>96h</td></tr>
-            <tr><td><strong>中期</strong></td><td>single_model / direct_csi</td><td class="number">35</td><td>direct_csi</td><td class="number">1024</td><td>256h</td></tr>
-          </tbody>
-        </table></div>
-        <h3>与上一版本的主要变化</h3>
-        <ul>
-          <li><strong>新增 NWP 特征</strong>：日前/短期/中期尺度引入 11 维 NWP 预报特征（温度、辐照、风速等）。</li>
-          <li><strong>尺度定义修正</strong>：短期 72h/288点 → 96h/384点；中期 240h/960点 → 256h/1024点。</li>
-          <li><strong>特征集重构</strong>：长时域切换到 35 维 direct_csi 特征集（Issue 观测 + 前日聚合 + NWP + forecast_horizon）。</li>
-          <li><strong>地区公式模块</strong>：新增可插拔的华东地区准确率计算模块。</li>
-        </ul>
-      </section>
-
-      <section class="content-section">
-        <h2>数据完整性与防泄露验证</h2>
-        <p class="section-intro">本轮重训从数据划分、特征构建、NWP 来源三个层面进行了系统性防泄露检查。</p>
-        <div class="callout note"><strong>时间因果划分：</strong>所有样本按 <code>target_date</code> 划分——训练集 2026-02-20 至 2026-04-19，测试集 2026-04-20 至 2026-05-10。构建特征时每个样本只能使用 <code>issue_time</code> 之前的数据。</div>
-        <h3>NWP 与观测值一致性</h3>
-        <p><code>weather_nwp.csv</code> 和 <code>weather_obs.csv</code> 的数值可能完全一致。<strong>这不是数据泄露。</strong></p>
-        <div class="table-wrap"><table>
-          <thead><tr><th>文件</th><th>API 端点</th><th>模拟对象</th><th>生产环境来源</th></tr></thead>
-          <tbody>
-            <tr><td><code>weather_obs.csv</code></td><td>archive-api.open-meteo.com</td><td>站点环境监测仪实时气象</td><td>现场传感器（实时）</td></tr>
-            <tr><td><code>weather_nwp.csv</code></td><td>historical-forecast-api.open-meteo.com</td><td>NWP 天气预报服务</td><td>气象局 / 商业 NWP（预报，带误差）</td></tr>
-          </tbody>
-        </table></div>
-        <p>值一致的原因：Open-Meteo 的 Historical Forecast API 对历史日期返回 ERA5 再分析数据。生产部署时 NWP 来自真实预报服务，两者将不再一致。</p>
-        <div class="callout note"><strong>在线/离线一致性：</strong>10 个模型包全部通过 <code>verify-candidate</code> 验证（tolerance = 1e-10 kW），离线训练产出与在线推理路径完全一致。</div>
-      </section>
-
-      <section class="content-section">
-        <h2>新旧模型对比</h2>
-        <p class="section-intro">新旧模型在共同预测键上的逐尺度比较。</p>
-        <div class="table-wrap"><table><thead><tr><th>尺度</th><th>可比性</th><th class="number">共同键</th><th class="number">发电样本</th><th class="number">旧准确率</th><th class="number">新准确率</th><th class="number">准确率差值</th><th class="number">RMSE 差值</th></tr></thead><tbody><tr><td><strong>单点</strong></td><td><span class="status status-neutral">特征变更，不可比</span><br><span class="muted">杭研近端尺度的天气软标签契约已更新，旧预测不做新旧优劣比较。</span></td><td class="number">120,960</td><td class="number">N/A</td><td class="number">N/A</td><td class="number">N/A</td><td class="number">N/A</td><td class="number">N/A</td></tr><tr><td><strong>超短期</strong></td><td><span class="status status-neutral">特征变更，不可比</span><br><span class="muted">杭研近端尺度的天气软标签契约已更新，旧预测不做新旧优劣比较。</span></td><td class="number">32,256</td><td class="number">N/A</td><td class="number">N/A</td><td class="number">N/A</td><td class="number">N/A</td><td class="number">N/A</td></tr><tr><td><strong>日前</strong></td><td><span class="status status-amber">已重评分</span><br><span class="muted">旧预测按当前实际功率和发电时段标记重新评分；结果只代表共同预测键的点级比较。</span></td><td class="number">2,016</td><td class="number">1,073</td><td class="number">81.60%</td><td class="number">88.48%</td><td class="number">+6.88 pp</td><td class="number">-7.56 kW</td></tr><tr><td><strong>短期</strong></td><td><span class="status status-amber">已重评分</span><br><span class="muted">旧预测按当前实际功率和发电时段标记重新评分；结果只代表共同预测键的点级比较。</span></td><td class="number">12,096</td><td class="number">6,438</td><td class="number">68.72%</td><td class="number">88.59%</td><td class="number">+19.87 pp</td><td class="number">-21.85 kW</td></tr><tr><td><strong>中期</strong></td><td><span class="status status-amber">已重评分</span><br><span class="muted">旧预测按当前实际功率和发电时段标记重新评分；结果只代表共同预测键的点级比较。</span></td><td class="number">38,682</td><td class="number">20,647</td><td class="number">72.15%</td><td class="number">88.19%</td><td class="number">+16.04 pp</td><td class="number">-17.64 kW</td></tr></tbody></table></div>
-      </section>
-
-      <section class="content-section">
         <h2>数据溯源</h2>
         <div class="callout"><strong>天气数据：</strong>weather_obs.csv 由 Open-Meteo Historical Weather API 获取；weather_nwp.csv 由 Open-Meteo Historical Forecast API 的 ecmwf_ifs 获取。项目人工来源验收确认：请求链路没有将未来观测写入当前 NWP 输入。两类请求独立执行；两份文件的数值或字节相同，单独不能作为数据泄露证据。</div>
         <details><summary>报告数据文件</summary><ul><li><code>report_data.json</code></li></ul></details>
@@ -149,7 +98,6 @@
         <div class="metric-grid">
           <div class="metric-cell"><span class="metric-label">华东地区公式视图</span><strong class="metric-value"><span class="status status-amber">公式视图</span> 95.53%</strong><span class="metric-note">最近可用预测套用华东公式，不构成严格批次考核</span></div>
           <div class="metric-cell"><span class="metric-label">线上离线一致性</span><strong class="metric-value metric-status"><span class="status status-green">已通过</span></strong></div>
-          <div class="metric-cell"><span class="metric-label">新旧模型对比</span><strong class="metric-value metric-status"><span class="status status-neutral">特征变更，不可比</span></strong><span class="metric-note">杭研近端尺度的天气软标签契约已更新，旧预测不做新旧优劣比较。</span></div>
         </div>
         
       </section>
@@ -198,7 +146,6 @@
         <div class="metric-grid">
           <div class="metric-cell"><span class="metric-label">华东地区严格考核</span><strong class="metric-value"><span class="status status-green">严格结果</span> <span class="number">88.05%</span></strong><span class="metric-note">按本尺度完整批次窗口聚合，不用于跨尺度横比</span></div>
           <div class="metric-cell"><span class="metric-label">线上离线一致性</span><strong class="metric-value metric-status"><span class="status status-green">已通过</span></strong></div>
-          <div class="metric-cell"><span class="metric-label">新旧模型对比</span><strong class="metric-value metric-status"><span class="status status-neutral">特征变更，不可比</span></strong><span class="metric-note">杭研近端尺度的天气软标签契约已更新，旧预测不做新旧优劣比较。</span></div>
         </div>
         
       </section>
@@ -247,7 +194,6 @@
         <div class="metric-grid">
           <div class="metric-cell"><span class="metric-label">华东地区公式视图</span><strong class="metric-value"><span class="status status-amber">公式视图</span> 88.47%</strong><span class="metric-note">最近可用预测套用华东公式，不构成严格批次考核</span></div>
           <div class="metric-cell"><span class="metric-label">线上离线一致性</span><strong class="metric-value metric-status"><span class="status status-green">已通过</span></strong></div>
-          <div class="metric-cell"><span class="metric-label">新旧模型对比</span><strong class="metric-value metric-status"><span class="status status-amber">已重评分</span></strong><span class="metric-note">旧预测按当前实际功率和发电时段标记重新评分；结果只代表共同预测键的点级比较。</span></div>
         </div>
         
       </section>
@@ -296,7 +242,6 @@
         <div class="metric-grid">
           <div class="metric-cell"><span class="metric-label">华东地区严格考核</span><strong class="metric-value"><span class="status status-red">覆盖不足</span> <strong>N/A</strong></strong><span class="metric-note">完整窗口不足，结果为 N/A，不以最近可用值替代</span></div>
           <div class="metric-cell"><span class="metric-label">线上离线一致性</span><strong class="metric-value metric-status"><span class="status status-green">已通过</span></strong></div>
-          <div class="metric-cell"><span class="metric-label">新旧模型对比</span><strong class="metric-value metric-status"><span class="status status-amber">已重评分</span></strong><span class="metric-note">旧预测按当前实际功率和发电时段标记重新评分；结果只代表共同预测键的点级比较。</span></div>
         </div>
         
       </section>
@@ -345,7 +290,6 @@
         <div class="metric-grid">
           <div class="metric-cell"><span class="metric-label">华东地区严格考核</span><strong class="metric-value"><span class="status status-red">覆盖不足</span> <strong>N/A</strong></strong><span class="metric-note">完整窗口不足，结果为 N/A，不以最近可用值替代</span></div>
           <div class="metric-cell"><span class="metric-label">线上离线一致性</span><strong class="metric-value metric-status"><span class="status status-green">已通过</span></strong></div>
-          <div class="metric-cell"><span class="metric-label">新旧模型对比</span><strong class="metric-value metric-status"><span class="status status-amber">已重评分</span></strong><span class="metric-note">旧预测按当前实际功率和发电时段标记重新评分；结果只代表共同预测键的点级比较。</span></div>
         </div>
         <div class="note"><strong>中期华东严格结果：N/A。</strong>仅 0/21 个目标日满足完整批次覆盖。</div><figure class="figure"><a href="assets/medium_term_coverage.png" target="_blank"><img src="assets/medium_term_coverage.png" alt="杭研中期覆盖审计"></a><figcaption>覆盖审计只说明数据完整性，不产生替代严格分数。</figcaption></figure>
       </section>
