@@ -37,7 +37,7 @@
             "expected": "ca3612b985d5d244f606f876c9bd1ce692fd2921200823e1697c4d1389b443a5",
             "actual": "ca3612b985d5d244f606f876c9bd1ce692fd2921200823e1697c4d1389b443a5"
           },
-          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/dataset_build/hangyan/single_point/manifest.json",
+          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/build/hangyan/single_point/manifest.json",
           "dataset_manifest_sha256": {
             "expected": "023021866dab59a5289e4030a8377860c3f12a04273607eb83ec1c1e7e4f57fb",
             "actual": "023021866dab59a5289e4030a8377860c3f12a04273607eb83ec1c1e7e4f57fb"
@@ -98,7 +98,7 @@
             "expected": "fa5270ca2124597b3a80199f96f0a43d7c76280fc6d1b825a797a53b077bd022",
             "actual": "fa5270ca2124597b3a80199f96f0a43d7c76280fc6d1b825a797a53b077bd022"
           },
-          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/dataset_build/hangyan/ultra_short/manifest.json",
+          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/build/hangyan/ultra_short/manifest.json",
           "dataset_manifest_sha256": {
             "expected": "33ce7ecb2442ac9b2135fd69b462310fb3e1b34e16c16cf78f0715ea42048b0e",
             "actual": "33ce7ecb2442ac9b2135fd69b462310fb3e1b34e16c16cf78f0715ea42048b0e"
@@ -159,7 +159,7 @@
             "expected": "8436f46e018b736b25e2a366cad46cdbe62abe4e3225a0509bcd3e4518e77ea6",
             "actual": "8436f46e018b736b25e2a366cad46cdbe62abe4e3225a0509bcd3e4518e77ea6"
           },
-          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/dataset_build/hangyan/day_ahead/manifest.json",
+          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/build/hangyan/day_ahead/manifest.json",
           "dataset_manifest_sha256": {
             "expected": "5c7c929b510f035822e94cea6a59f6c4a5146b855e76ec7e4bac1bc61c327aed",
             "actual": "5c7c929b510f035822e94cea6a59f6c4a5146b855e76ec7e4bac1bc61c327aed"
@@ -225,7 +225,7 @@
             "expected": "5ab2ba71c6da4d911ce5d00d61e7ebccf6dd4a4e03e5535c248d1daf6b25384f",
             "actual": "5ab2ba71c6da4d911ce5d00d61e7ebccf6dd4a4e03e5535c248d1daf6b25384f"
           },
-          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/dataset_build/hangyan/short_term/manifest.json",
+          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/build/hangyan/short_term/manifest.json",
           "dataset_manifest_sha256": {
             "expected": "8be6d7754a3d03db0d995ed8b5bcc249ab93395244921c59ca311825d32ce61d",
             "actual": "8be6d7754a3d03db0d995ed8b5bcc249ab93395244921c59ca311825d32ce61d"
@@ -291,7 +291,7 @@
             "expected": "4f1eec86f5310a1c452f056511c3da0f6d90f5257af3f8538d2d1abb14ac4ca6",
             "actual": "4f1eec86f5310a1c452f056511c3da0f6d90f5257af3f8538d2d1abb14ac4ca6"
           },
-          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/dataset_build/hangyan/medium_term/manifest.json",
+          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/build/hangyan/medium_term/manifest.json",
           "dataset_manifest_sha256": {
             "expected": "22c53234476b7f61028338526632fb93e00e062e188b67231935ec43d31c01cb",
             "actual": "22c53234476b7f61028338526632fb93e00e062e188b67231935ec43d31c01cb"
@@ -357,7 +357,7 @@
             "expected": "03f614bcc3b2086c33f3709d0232375b6f91608f8a183d07e6bf9728ddaadff8",
             "actual": "03f614bcc3b2086c33f3709d0232375b6f91608f8a183d07e6bf9728ddaadff8"
           },
-          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/dataset_build/stanford/single_point/manifest.json",
+          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/build/stanford/single_point/manifest.json",
           "dataset_manifest_sha256": {
             "expected": "5bdc7e02fd8129c416616aff1b570dad6f7d3213a752fc93a69aee62b9053c52",
             "actual": "5bdc7e02fd8129c416616aff1b570dad6f7d3213a752fc93a69aee62b9053c52"
@@ -418,7 +418,7 @@
             "expected": "e0f4f7511a9ff7174aead0e2cd6bc2e99779811d8db88026b03938bd3cbb33ce",
             "actual": "e0f4f7511a9ff7174aead0e2cd6bc2e99779811d8db88026b03938bd3cbb33ce"
           },
-          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/dataset_build/stanford/ultra_short/manifest.json",
+          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/build/stanford/ultra_short/manifest.json",
           "dataset_manifest_sha256": {
             "expected": "9628da34df23cd11746da40346d6f2f912960a86da42b40fabe1f70a9da6d9cb",
             "actual": "9628da34df23cd11746da40346d6f2f912960a86da42b40fabe1f70a9da6d9cb"
@@ -479,7 +479,7 @@
             "expected": "8f6958b9ea5c5ac85416a530a23d6b75b6f1ad50b8b21fbb13262b832a866a25",
             "actual": "8f6958b9ea5c5ac85416a530a23d6b75b6f1ad50b8b21fbb13262b832a866a25"
           },
-          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/dataset_build/stanford/day_ahead/manifest.json",
+          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/build/stanford/day_ahead/manifest.json",
           "dataset_manifest_sha256": {
             "expected": "33d712e3a90d312f3affcc75d6f8a4c689722ede450f354c51ad1f7e9b834785",
             "actual": "33d712e3a90d312f3affcc75d6f8a4c689722ede450f354c51ad1f7e9b834785"
@@ -545,7 +545,7 @@
             "expected": "e95a0ae4c797fb879ddb7780b0c63cdb0cc51dfb1c29aee60e85f2809942423b",
             "actual": "e95a0ae4c797fb879ddb7780b0c63cdb0cc51dfb1c29aee60e85f2809942423b"
           },
-          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/dataset_build/stanford/short_term/manifest.json",
+          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/build/stanford/short_term/manifest.json",
           "dataset_manifest_sha256": {
             "expected": "d042f3125e2692f8fd75a6e46b0766fb6949552f59294bd367d4c4a7dc6743f3",
             "actual": "d042f3125e2692f8fd75a6e46b0766fb6949552f59294bd367d4c4a7dc6743f3"
@@ -611,7 +611,7 @@
             "expected": "b851e9807b176ea49da090f7b7a4df8788526c9d86f41b8e81ab4f5a2602bf52",
             "actual": "b851e9807b176ea49da090f7b7a4df8788526c9d86f41b8e81ab4f5a2602bf52"
           },
-          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/dataset_build/stanford/medium_term/manifest.json",
+          "dataset_manifest_path": "/Users/quinnlee/Desktop/Projects/天眼云/outputs/build/stanford/medium_term/manifest.json",
           "dataset_manifest_sha256": {
             "expected": "6c2231ef4aca319153715fe046b13228861c903fceb8bb978b718d8f75176b2c",
             "actual": "6c2231ef4aca319153715fe046b13228861c903fceb8bb978b718d8f75176b2c"

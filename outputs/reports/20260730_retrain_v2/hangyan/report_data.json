@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-07-31T01:39:43.879204+00:00",
+  "generated_at_utc": "2026-08-04T07:10:08.171368+00:00",
   "run_id": "20260730_retrain_v2",
   "site": "hangyan",
   "site_label": "杭研站",
@@ -25,7 +25,6 @@
   "source_paths": {
     "candidate_verification": "outputs/candidates/20260730_retrain_v2/evaluation/candidate_verification.json",
     "common_test": "outputs/candidates/20260730_retrain_v2/evaluation/hangyan/common_test_metrics.json",
-    "legacy_root": "archive/legacy/2026-07-29_pre_retrain/pipeline_run/outputs/lightgbm",
     "scales": {
       "single_point": {
         "prediction_records": "outputs/candidates/20260730_retrain_v2/lightgbm/single_point/hangyan/artifacts/prediction_records.parquet",
@@ -17366,100 +17365,6 @@
       }
     ],
     "run_id": "20260730_retrain_v2"
-  },
-  "comparisons": {
-    "single_point": {
-      "legacy_path": "archive/legacy/2026-07-29_pre_retrain/pipeline_run/outputs/lightgbm/single_point/hangyan/artifacts/forecast.parquet",
-      "common_prediction_keys": 120960,
-      "common_target_start": "2026-04-20T00:00:00",
-      "common_target_end": "2026-05-10T23:59:00",
-      "legacy_target_max_abs_difference_kw": 68.26700311279296,
-      "generation_flag_agree": true,
-      "status": "not_comparable_feature_contract_changed",
-      "reason": "杭研近端尺度的天气软标签契约已更新，旧预测不做新旧优劣比较。"
-    },
-    "ultra_short": {
-      "legacy_path": "archive/legacy/2026-07-29_pre_retrain/pipeline_run/outputs/lightgbm/ultra_short/hangyan/artifacts/forecast.parquet",
-      "common_prediction_keys": 32256,
-      "common_target_start": "2026-04-20T00:00:00",
-      "common_target_end": "2026-05-10T23:45:00",
-      "legacy_target_max_abs_difference_kw": 68.26700311279296,
-      "generation_flag_agree": true,
-      "status": "not_comparable_feature_contract_changed",
-      "reason": "杭研近端尺度的天气软标签契约已更新，旧预测不做新旧优劣比较。"
-    },
-    "day_ahead": {
-      "legacy_path": "archive/legacy/2026-07-29_pre_retrain/pipeline_run/outputs/lightgbm/day_ahead/hangyan/artifacts/forecast.parquet",
-      "common_prediction_keys": 2016,
-      "common_target_start": "2026-04-20T00:00:00",
-      "common_target_end": "2026-05-10T23:45:00",
-      "legacy_target_max_abs_difference_kw": 68.26700311279296,
-      "generation_flag_agree": true,
-      "status": "comparable_current_actual_rescore",
-      "reason": "旧预测按当前实际功率和发电时段标记重新评分；结果只代表共同预测键的点级比较。",
-      "comparison_type": "common_prediction_key_pointwise",
-      "generation_rows": 1073,
-      "current": {
-        "rmse_kw": 12.673038804346644,
-        "accuracy_pct": 88.47905563241214
-      },
-      "legacy": {
-        "rmse_kw": 20.237821802998027,
-        "accuracy_pct": 81.6019801790927
-      },
-      "delta": {
-        "rmse_kw": -7.564782998651383,
-        "accuracy_pct": 6.877075453319435
-      }
-    },
-    "short_term": {
-      "legacy_path": "archive/legacy/2026-07-29_pre_retrain/pipeline_run/outputs/lightgbm/short_term/hangyan/artifacts/forecast.parquet",
-      "common_prediction_keys": 12096,
-      "common_target_start": "2026-04-20T00:00:00",
-      "common_target_end": "2026-05-10T23:45:00",
-      "legacy_target_max_abs_difference_kw": 68.26700311279296,
-      "generation_flag_agree": true,
-      "status": "comparable_current_actual_rescore",
-      "reason": "旧预测按当前实际功率和发电时段标记重新评分；结果只代表共同预测键的点级比较。",
-      "comparison_type": "common_prediction_key_pointwise",
-      "generation_rows": 6438,
-      "current": {
-        "rmse_kw": 12.554727821258071,
-        "accuracy_pct": 88.58661107158358
-      },
-      "legacy": {
-        "rmse_kw": 34.40780630024391,
-        "accuracy_pct": 68.72017609068735
-      },
-      "delta": {
-        "rmse_kw": -21.853078478985843,
-        "accuracy_pct": 19.86643498089623
-      }
-    },
-    "medium_term": {
-      "legacy_path": "archive/legacy/2026-07-29_pre_retrain/pipeline_run/outputs/lightgbm/medium_term/hangyan/artifacts/forecast.parquet",
-      "common_prediction_keys": 38682,
-      "common_target_start": "2026-04-20T00:00:00",
-      "common_target_end": "2026-05-10T23:45:00",
-      "legacy_target_max_abs_difference_kw": 68.26700311279296,
-      "generation_flag_agree": true,
-      "status": "comparable_current_actual_rescore",
-      "reason": "旧预测按当前实际功率和发电时段标记重新评分；结果只代表共同预测键的点级比较。",
-      "comparison_type": "common_prediction_key_pointwise",
-      "generation_rows": 20647,
-      "current": {
-        "rmse_kw": 12.996226556950612,
-        "accuracy_pct": 88.18524858459035
-      },
-      "legacy": {
-        "rmse_kw": 30.635722504721606,
-        "accuracy_pct": 72.14934317752582
-      },
-      "delta": {
-        "rmse_kw": -17.639495947770996,
-        "accuracy_pct": 16.035905407064533
-      }
-    }
   },
   "daily_latest": {
     "single_point": [
