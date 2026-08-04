@@ -1,0 +1,33 @@
+{
+  "train_rows": 226792,
+  "validation_rows": 50212,
+  "phase_2": "train_plus_validation_refit",
+  "best_iterations": {
+    "1": {
+      "point": 147,
+      "p10": 377,
+      "p90": 259
+    },
+    "2": {
+      "point": 78,
+      "p10": 247,
+      "p90": 332
+    },
+    "5": {
+      "point": 66,
+      "p10": 234,
+      "p90": 246
+    },
+    "15": {
+      "point": 76,
+      "p10": 242,
+      "p90": 184
+    }
+  },
+  "interval_calibration": {
+    "method": "lightgbm_quantile",
+    "lower_quantile": 0.1,
+    "upper_quantile": 0.9,
+    "fit_data": "train_and_validation_only"
+  }
+}

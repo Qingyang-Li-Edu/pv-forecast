@@ -24,14 +24,15 @@ __pycache__/
 node_modules/
 两个细则/preview/dist/
 
-# 运行期临时目录
-.tmp_feature_parity/
-notebooks/outputs/
-inputs/
-artifacts/
+# 运行期临时目录（全部锚定到仓库根，否则会误伤同名的深层目录）
+/.tmp_feature_parity/
+/notebooks/outputs/
+/inputs/
+/artifacts/
 
 # 大文件托管在 HuggingFace，见 README「数据与模型」
-data/
+# 注意 /data/ 必须锚定：不锚定会连 src/solar_power_forecast/data/ 一起忽略掉
+/data/
 outputs/candidates/**/*.joblib
 outputs/candidates/**/prediction_records.*
 outputs/candidates/**/forecast.parquet
