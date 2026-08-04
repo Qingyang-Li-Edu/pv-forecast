@@ -26,9 +26,12 @@ echo "==> 上传 data/（约 11GB，支持断点续传，中断后重跑本脚�
 hf upload-large-folder "${DATA_REPO}" data/ --repo-type dataset --num-workers 8
 
 echo "==> 上传模型权重与预测记录（约 250MB）"
-# 只上传 Git 中排除掉的几类大文件，目录结构与代码仓库保持一致
+# 只上传 Git 中排除掉的几类大文件，目录结构与代码仓库保持一致。
+# --include 是单值选项，多个 glob 必须重复指定，不能用空格分隔。
 hf upload "${MODEL_REPO}" "${CANDIDATE_DIR}" "${RUN_ID}" \
-    --include "**/*.joblib" "**/prediction_records.*" "**/forecast.parquet"
+    --include "**/*.joblib" \
+    --include "**/prediction_records.*" \
+    --include "**/forecast.parquet"
 
 echo "==> 完成"
 echo "    数据集: https://huggingface.co/datasets/${DATA_REPO}"
