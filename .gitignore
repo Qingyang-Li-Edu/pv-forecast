@@ -27,7 +27,6 @@ node_modules/
 # 运行期临时目录（全部锚定到仓库根，否则会误伤同名的深层目录）
 /.tmp_feature_parity/
 /notebooks/outputs/
-/inputs/
 /artifacts/
 
 # 大文件托管在 HuggingFace，见 README「数据与模型」
