@@ -33,10 +33,16 @@ pip install "huggingface_hub[cli]"
 hf auth login
 
 # 下载数据集到 data/
-hf download <USER>/tianyancloud-solar-data --repo-type dataset --local-dir data/
+hf download <HF_USER>/tianyancloud-solar-data --repo-type dataset --local-dir data/
 
 # 下载模型到 outputs/candidates/20260730_retrain_v2/
-hf download <USER>/tianyancloud-solar-models --local-dir outputs/candidates/20260730_retrain_v2/
+hf download <HF_USER>/tianyancloud-solar-models --local-dir outputs/candidates/20260730_retrain_v2/
+```
+
+首次上传（或数据更新后重新上传）用：
+
+```bash
+HF_USER=<你的HF用户名> ./scripts/upload_to_huggingface.sh
 ```
 
 仓库内保留的是代码、配置、文档、评估指标与 HTML 报告——不下载大文件也能读懂全部结论。
