@@ -159,7 +159,12 @@ def test_training_configs_match_dataset_artifacts(
     manifest_path = ROOT / "outputs" / "build" / site / scale / "manifest.json"
 
     assert Path(config.data.path) == dataset_path
-    assert dataset_path.is_file()
+
+    # data/ 托管在 HuggingFace，不随仓库分发。未下载时跳过而非报错，
+    # 否则新克隆的仓库直接跑 pytest 会看到一片 FAILED，误以为代码有问题。
+    if not dataset_path.is_file():
+        pytest.skip(f"缺少数据集 {dataset_path.relative_to(ROOT)}，请先从 HuggingFace 下载，见 README")
+
     assert manifest_path.is_file()
     assert config.data.capacity_kw == _canonical_capacity_kw(site)
 
