@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 把大文件上传到 HuggingFace 私有仓库。
 #
-# 前置：
+# 前置条件：
 #   pip install "huggingface_hub[cli]"
 #   hf auth login          # 需要一个 WRITE 权限的 token
 #
@@ -19,14 +19,14 @@ CANDIDATE_DIR="outputs/candidates/${RUN_ID}"
 cd "$(dirname "$0")/.."
 
 echo "==> 创建仓库（已存在则跳过）"
-hf repo create "${DATA_REPO}"  --repo-type dataset --private -y || true
-hf repo create "${MODEL_REPO}" --repo-type model   --private -y || true
+hf repos create "${DATA_REPO}"  --type dataset --private || true
+hf repos create "${MODEL_REPO}" --type model   --private || true
 
-echo "==> 上传 data/（约 11GB，可断点续传）"
-hf upload-large-folder "${DATA_REPO}" data/ --repo-type dataset
+echo "==> 上传 data/（约 11GB，支持断点续传，中断后重跑本脚本即可）"
+hf upload-large-folder "${DATA_REPO}" data/ --repo-type dataset --num-workers 8
 
 echo "==> 上传模型权重与预测记录（约 250MB）"
-# 只传 Git 里排除掉的那几类大文件，目录结构与仓库保持一致
+# 只上传 Git 中排除掉的几类大文件，目录结构与代码仓库保持一致
 hf upload "${MODEL_REPO}" "${CANDIDATE_DIR}" "${RUN_ID}" \
     --include "**/*.joblib" "**/prediction_records.*" "**/forecast.parquet"
 
